@@ -10,15 +10,19 @@
         "next": "^16.4.6",
         "react": "^19.3.1",
         "react-dom": "^19.3.1",
+        "tailwindcss": "^4.3.5",
         "typescript": "^7.0.2"
     },
     "peerDependencies": {
         "next": "^16.4.6",
         "react": "^19.3.1",
-        "react-dom": "^19.3.1"
+        "react-dom": "^19.3.1",
+        "tailwindcss": "^4.3.5"
     },
     "exports": {
-        ".": "./src/index.ts"
+        ".": "./src/index.ts",
+        "./tokens.css": "./src/tokens.css",
+        "./typography.css": "./src/typography.css"
     },
     "scripts": {
         "typecheck": "tsc --noEmit"

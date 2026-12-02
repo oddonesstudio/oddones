@@ -1,0 +1,23 @@
+@utility display {
+  @apply font-heading text-display;
+}
+
+@utility heading-xl {
+  @apply font-heading text-heading-xl;
+}
+
+@utility heading-lg {
+  @apply font-heading text-heading-lg;
+}
+
+@utility body-lg {
+  @apply font-body text-body-lg;
+}
+
+@utility body-md {
+  @apply font-body text-body-md;
+}
+
+@utility body-sm {
+  @apply font-body text-body-sm;
+}
