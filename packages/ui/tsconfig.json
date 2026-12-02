@@ -10,8 +10,14 @@
         "isolatedModules": true,
         "esModuleInterop": true,
         "skipLibCheck": true,
-        "resolvePackageJsonImports": true
+        "resolvePackageJsonImports": true,
+        "types": ["node"]
     },
-    "include": ["src"],
+    "include": [
+        "src",
+        ".storybook",
+        "vitest.config.ts",
+        "vitest.shims.d.ts"
+    ],
     "exclude": ["node_modules"]
 }

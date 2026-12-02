@@ -5,13 +5,27 @@
     "type": "module",
     "description": "Shared UI components and design foundations for Odd Ones projects.",
     "devDependencies": {
+        "@storybook/addon-a11y": "^11.0.1",
+        "@storybook/addon-docs": "^11.0.1",
+        "@storybook/addon-themes": "11.0.1",
+        "@storybook/addon-vitest": "^11.0.1",
+        "@storybook/nextjs-vite": "^11.0.1",
+        "@tailwindcss/vite": "^4.3.5",
+        "@types/node": "^22",
         "@types/react": "^19.3.3",
         "@types/react-dom": "^19.3.0",
+        "@vitest/browser-playwright": "latest",
+        "@vitest/coverage-v8": "latest",
         "next": "^16.4.6",
+        "playwright": "latest",
         "react": "^19.3.1",
+        "react-docgen": "^8.0.2",
         "react-dom": "^19.3.1",
+        "storybook": "^11.0.1",
         "tailwindcss": "^4.3.5",
-        "typescript": "^7.0.2"
+        "typescript": "^7.0.2",
+        "vite": "latest",
+        "vitest": "latest"
     },
     "peerDependencies": {
         "next": "^16.4.6",
@@ -21,11 +35,13 @@
     },
     "exports": {
         ".": "./src/index.ts",
-        "./tokens.css": "./src/tokens.css",
-        "./typography.css": "./src/typography.css"
+        "./tokens.css": "./src/styles/tokens.css",
+        "./typography.css": "./src/styles/typography.css"
     },
     "scripts": {
-        "typecheck": "tsc --noEmit"
+        "typecheck": "tsc --noEmit",
+        "storybook": "storybook dev -p 6006",
+        "build-storybook": "storybook build"
     },
     "imports": {
         "#components/*": "./src/components/*",

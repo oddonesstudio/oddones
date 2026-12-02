@@ -11,6 +11,7 @@ const buttonVariants = cva(
     "transition-colors",
     "focus-visible:outline-2 focus-visible:outline-offset-2",
     "focus-visible:outline-foreground",
+    "cursor-pointer",
     "disabled:pointer-events-none disabled:opacity-50",
     "[&_svg]:pointer-events-none [&_svg]:shrink-0",
     "[&_svg:not([class*='size-'])]:size-4",

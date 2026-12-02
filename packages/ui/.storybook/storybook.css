@@ -1,0 +1,22 @@
+@import "tailwindcss";
+@import "../src/styles/tokens.css";
+@import "../src/styles/typography.css";
+
+@source "../src";
+
+:root {
+  --background: #f5f2ea;
+  --foreground: #000000;
+
+  --font-family-heading: Arial, sans-serif;
+  --font-family-body: Arial, sans-serif;
+}
+
+.dark {
+  --background: #000000;
+  --foreground: #f5f2ea;
+}
+
+body {
+  @apply bg-background text-foreground font-body;
+}
