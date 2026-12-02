@@ -10,9 +10,7 @@
         "isolatedModules": true,
         "esModuleInterop": true,
         "skipLibCheck": true,
-        "paths": {
-            "@/*": ["./src/*"]
-        }
+        "resolvePackageJsonImports": true
     },
     "include": ["src"],
     "exclude": ["node_modules"]
