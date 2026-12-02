@@ -1,0 +1,20 @@
+# Dependencies
+node_modules/
+
+# Build outputs
+.next/
+out/
+dist/
+storybook-static/
+coverage/
+
+# Environment variables
+.env*
+!.env.example
+
+# Tooling
+.vercel/
+*.tsbuildinfo
+
+# System files
+.DS_Store

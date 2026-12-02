@@ -1,0 +1,8 @@
+{
+    "name": "oddones",
+    "private": true,
+    "workspaces": [
+        "apps/*",
+        "packages/*"
+    ]
+}
