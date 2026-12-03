@@ -1,6 +1,6 @@
-import type { ComponentProps, ReactNode } from "react";
 import type { LucideIcon } from "lucide-react";
 import Link from "next/link";
+import type { ComponentProps, ReactNode } from "react";
 
 import { Button as ButtonPrimitive } from "#primitives/button";
 
@@ -21,22 +21,16 @@ type ActionButtonProps = BaseButtonProps &
 type AnchorButtonProps = BaseButtonProps &
   Omit<ComponentProps<"a">, keyof BaseButtonProps | "href"> & {
     href: string;
-  } & (
-    | { kind: "anchor" }
-    | { kind: "external" }
-  );
+  } & ({ kind: "anchor" } | { kind: "external" });
 
 type InternalButtonProps = BaseButtonProps &
   Omit<ComponentProps<typeof Link>, keyof BaseButtonProps> & {
     kind: "internal";
   };
 
-export type ButtonProps =
-  | ActionButtonProps
-  | AnchorButtonProps
-  | InternalButtonProps;
+export type ButtonProps = ActionButtonProps | AnchorButtonProps | InternalButtonProps;
 
-  export function Button(props: ButtonProps) {
+export function Button(props: ButtonProps) {
   const {
     children,
     variant,
@@ -59,15 +53,7 @@ export type ButtonProps =
   };
 
   if (props.kind === "internal") {
-    const {
-      kind,
-      leadingIcon,
-      trailingIcon,
-      variant,
-      className,
-      children,
-      ...linkProps
-    } = props;
+    const { kind, leadingIcon, trailingIcon, variant, className, children, ...linkProps } = props;
 
     return (
       <ButtonPrimitive {...primitiveProps} asChild>
@@ -77,15 +63,7 @@ export type ButtonProps =
   }
 
   if (props.kind === "anchor" || props.kind === "external") {
-    const {
-      kind,
-      leadingIcon,
-      trailingIcon,
-      variant,
-      className,
-      children,
-      ...anchorProps
-    } = props;
+    const { kind, leadingIcon, trailingIcon, variant, className, children, ...anchorProps } = props;
 
     return (
       <ButtonPrimitive {...primitiveProps} asChild>
@@ -107,11 +85,7 @@ export type ButtonProps =
   } = props;
 
   return (
-    <ButtonPrimitive
-      {...primitiveProps}
-      {...buttonProps}
-      type={type}
-    >
+    <ButtonPrimitive {...primitiveProps} {...buttonProps} type={type}>
       {content}
     </ButtonPrimitive>
   );

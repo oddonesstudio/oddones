@@ -20,10 +20,10 @@ The design system extends Tailwind CSS v4 with shared semantic colour tokens and
 
 ### Stylesheets
 
-| Stylesheet | Purpose |
-| ----------- | ----------- |
-| tokens.css | Semantic colour and typography tokens |
-| typography.css | Composed typography utilites |
+| Stylesheet     | Purpose                               |
+| -------------- | ------------------------------------- |
+| tokens.css     | Semantic colour and typography tokens |
+| typography.css | Composed typography utilites          |
 
 ### Theming
 
@@ -33,14 +33,14 @@ Colour values and font families are defined by each consuming application. Compo
 
 Typography utilites combine font family, size and line height into reusable styles that correspond to the Figma design system.
 
-| Utility | Mobile | Desktop | Line height |
-| ----------- | ----------- | ----------- | ----------- |
-| display | 48px | 96px | 110% |
-| heading-xl | 32px | 48px | 120% |
-| heading-lg | 24px | 32px | 120% |
-| body-lg | 18px | 20px | 150% |
-| body-md | 16px | 16px | 150% |
-| body-sm | 14px | 14px | 150% |
+| Utility    | Mobile | Desktop | Line height |
+| ---------- | ------ | ------- | ----------- |
+| display    | 48px   | 96px    | 110%        |
+| heading-xl | 32px   | 48px    | 120%        |
+| heading-lg | 24px   | 32px    | 120%        |
+| body-lg    | 18px   | 20px    | 150%        |
+| body-md    | 16px   | 16px    | 150%        |
+| body-sm    | 14px   | 14px    | 150%        |
 
 Fluid typography scales between viewport widths of 360px and 1440px using CSS clamp().
 

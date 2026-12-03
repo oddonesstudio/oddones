@@ -1,10 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
-import {
-  ArrowDown,
-  ArrowUpRight,
-  Calendar,
-  ExternalLink as ExternalLinkIcon,
-} from "lucide-react";
+import { ArrowDown, ArrowUpRight, Calendar, ExternalLink as ExternalLinkIcon } from "lucide-react";
 
 import { Button } from "./Button";
 
@@ -24,9 +19,9 @@ const meta = {
   },
   parameters: {
     controls: {
-        exclude: ["leadingIcon", "trailingIcon"],
+      exclude: ["leadingIcon", "trailingIcon"],
     },
-},  
+  },
 } satisfies Meta<typeof Button>;
 
 export default meta;
@@ -95,13 +90,8 @@ export const Variants: Story = {
       </div>
 
       <div className="flex items-center gap-4">
-        <Button trailingIcon={ArrowUpRight}>
-          Primary
-        </Button>
-        <Button
-          variant="secondary"
-          trailingIcon={ArrowUpRight}
-        >
+        <Button trailingIcon={ArrowUpRight}>Primary</Button>
+        <Button variant="secondary" trailingIcon={ArrowUpRight}>
           Secondary
         </Button>
       </div>

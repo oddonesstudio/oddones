@@ -1,31 +1,31 @@
 @theme inline {
-    /* Colours */
-    --color-background: var(--background);
-    --color-foreground: var(--foreground);
-    --color-muted-foreground: color-mix(in srgb, var(--foreground) 70%, transparent);
-    --color-border: color-mix(in srgb, var(--foreground) 10%, transparent);
-    --color-highlight: color-mix(in srgb, var(--foreground) 5%, transparent);
+  /* Colours */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-muted-foreground: color-mix(in srgb, var(--foreground) 70%, transparent);
+  --color-border: color-mix(in srgb, var(--foreground) 10%, transparent);
+  --color-highlight: color-mix(in srgb, var(--foreground) 5%, transparent);
 
-    /* Font families */
-    --font-heading: var(--font-family-heading);
-    --font-body: var(--font-family-body);
+  /* Font families */
+  --font-heading: var(--font-family-heading);
+  --font-body: var(--font-family-body);
 
-    /* Typography */
-    --text-display: clamp(3rem, 2rem + 4.4444vw, 6rem);
-    --text-display--line-height: 1.1;
+  /* Typography */
+  --text-display: clamp(3rem, 2rem + 4.4444vw, 6rem);
+  --text-display--line-height: 1.1;
 
-    --text-heading-xl: clamp(2rem, 1.6667rem + 1.4815vw, 3rem);
-    --text-heading-xl--line-height: 1.2;
+  --text-heading-xl: clamp(2rem, 1.6667rem + 1.4815vw, 3rem);
+  --text-heading-xl--line-height: 1.2;
 
-    --text-heading-lg: clamp(1.5rem, 1.3333rem + 0.7407vw, 2rem);
-    --text-heading-lg--line-height: 1.2;
+  --text-heading-lg: clamp(1.5rem, 1.3333rem + 0.7407vw, 2rem);
+  --text-heading-lg--line-height: 1.2;
 
-    --text-body-lg: clamp(1.125rem, 1.0833rem + 0.1852vw, 1.25rem);
-    --text-body-lg--line-height: 1.5;
+  --text-body-lg: clamp(1.125rem, 1.0833rem + 0.1852vw, 1.25rem);
+  --text-body-lg--line-height: 1.5;
 
-    --text-body-md: 1rem;
-    --text-body-md--line-height: 1.5;
+  --text-body-md: 1rem;
+  --text-body-md--line-height: 1.5;
 
-    --text-body-sm: 0.875rem;
-    --text-body-sm--line-height: 1.5;
+  --text-body-sm: 0.875rem;
+  --text-body-sm--line-height: 1.5;
 }

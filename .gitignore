@@ -5,7 +5,6 @@ node_modules/
 .next/
 out/
 dist/
-storybook-static/
 coverage/
 
 # Environment variables
@@ -18,3 +17,7 @@ coverage/
 
 # System files
 .DS_Store
+
+# Storybook
+storybook-static/
+*storybook.log
