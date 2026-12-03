@@ -2,13 +2,19 @@
   /* Colours */
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+
   --color-muted-foreground: color-mix(in srgb, var(--foreground) 70%, transparent);
   --color-border: color-mix(in srgb, var(--foreground) 10%, transparent);
-  --color-highlight: color-mix(in srgb, var(--foreground) 5%, transparent);
+
+  --color-accent: color-mix(in srgb, var(--foreground) 5%, transparent);
+  --color-accent-foreground: var(--foreground);
+
+  --color-popover: color-mix(in srgb, var(--background) 95%, #ffffff);
+  --color-popover-foreground: var(--foreground);
 
   /* Font families */
-  --font-heading: var(--font-family-heading);
-  --font-body: var(--font-family-body);
+  --font-heading: var(--font-family-heading, inherit);
+  --font-body: var(--font-family-body, inherit);
 
   /* Typography */
   --text-display: clamp(3rem, 2rem + 4.4444vw, 6rem);

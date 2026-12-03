@@ -20,7 +20,10 @@ const buttonVariants = cva(
     variants: {
       variant: {
         primary: "bg-foreground text-background hover:bg-foreground/80",
-        secondary: "border border-border bg-transparent text-foreground hover:bg-highlight",
+        secondary: [
+          "border border-border bg-transparent text-foreground",
+          "hover:bg-accent hover:text-accent-foreground",
+        ],
       },
       size: {
         default: "h-10 gap-2 px-4 py-2.5",
