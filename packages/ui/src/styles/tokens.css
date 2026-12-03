@@ -34,4 +34,10 @@
 
   --text-body-sm: 0.875rem;
   --text-body-sm--line-height: 1.5;
+
+  /* Layout */
+  --spacing-gutter: clamp(1.5rem, 0.6667rem + 3.7037vw, 4rem);
+  --spacing-section: clamp(5rem, 3.3333rem + 7.4074vw, 10rem);
+  --spacing-header: clamp(4rem, 3.6667rem + 1.4815vw, 5rem);
+  --container-content: 75rem;
 }
