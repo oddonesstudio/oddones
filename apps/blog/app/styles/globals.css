@@ -1,0 +1,26 @@
+@import "tailwindcss";
+@import "@oddones/ui/tokens.css";
+@import "@oddones/ui/typography.css";
+
+@source "../../../../packages/ui/src";
+
+:root {
+  color-scheme: light;
+
+  --background: #f5f2ea;
+  --foreground: #000000;
+
+  --font-family-heading: Arial, sans-serif;
+  --font-family-body: Arial, sans-serif;
+}
+
+.dark {
+  color-scheme: dark;
+
+  --background: #000000;
+  --foreground: #f5f2ea;
+}
+
+body {
+  @apply bg-background text-foreground font-body;
+}
