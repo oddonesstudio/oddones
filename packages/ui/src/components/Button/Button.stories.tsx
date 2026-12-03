@@ -1,5 +1,11 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
-import { ArrowDown, ArrowUpRight, Calendar, ExternalLink as ExternalLinkIcon } from "lucide-react";
+import {
+  ArrowDown,
+  ArrowUpRight,
+  Calendar,
+  ExternalLink as ExternalLinkIcon,
+  Sun,
+} from "lucide-react";
 
 import { Button } from "./Button";
 
@@ -16,10 +22,18 @@ const meta = {
       control: "inline-radio",
       options: ["primary", "secondary"],
     },
+    children: {
+      control: "text",
+      if: { arg: "size", neq: "icon" },
+    },
+    "aria-label": {
+      control: "text",
+      if: { arg: "size", eq: "icon" },
+    },
   },
   parameters: {
     controls: {
-      exclude: ["leadingIcon", "trailingIcon"],
+      exclude: ["leadingIcon", "trailingIcon", "size", "kind", "href", "target", "rel"],
     },
   },
 } satisfies Meta<typeof Button>;
@@ -81,27 +95,68 @@ export const ExternalLink: Story = {
   },
 };
 
+export const IconButton: Story = {
+  args: {
+    kind: "action",
+    size: "icon",
+    children: undefined,
+    leadingIcon: Sun,
+    "aria-label": "Change theme",
+  },
+};
+
 export const Variants: Story = {
+  parameters: {
+    controls: { disable: true },
+  },
   render: () => (
-    <div className="flex flex-col gap-4">
-      <div className="flex items-center gap-4">
-        <Button>Primary</Button>
-        <Button variant="secondary">Secondary</Button>
-      </div>
+    <div className="grid grid-cols-[auto_auto_auto] items-center justify-items-start gap-x-8 gap-y-4">
+      {/* Column headings */}
+      <div />
+      <span className="body-sm font-medium">Primary</span>
+      <span className="body-sm font-medium">Secondary</span>
 
-      <div className="flex items-center gap-4">
-        <Button trailingIcon={ArrowUpRight}>Primary</Button>
-        <Button variant="secondary" trailingIcon={ArrowUpRight}>
-          Secondary
-        </Button>
-      </div>
+      {/* Default */}
+      <span className="body-sm text-muted-foreground">Default</span>
+      <Button>Button</Button>
+      <Button variant="secondary">Button</Button>
 
-      <div className="flex items-center gap-4">
-        <Button disabled>Primary</Button>
-        <Button variant="secondary" disabled>
-          Secondary
-        </Button>
-      </div>
+      {/* Leading icon */}
+      <span className="body-sm text-muted-foreground">Leading icon</span>
+      <Button leadingIcon={Calendar}>Button</Button>
+      <Button variant="secondary" leadingIcon={Calendar}>
+        Button
+      </Button>
+
+      {/* Trailing icon */}
+      <span className="body-sm text-muted-foreground">Trailing icon</span>
+      <Button trailingIcon={ArrowUpRight}>Button</Button>
+      <Button variant="secondary" trailingIcon={ArrowUpRight}>
+        Button
+      </Button>
+
+      {/* Disabled */}
+      <span className="body-sm text-muted-foreground">Disabled</span>
+      <Button disabled>Button</Button>
+      <Button variant="secondary" disabled>
+        Button
+      </Button>
+
+      {/* Icon */}
+      <span className="body-sm text-muted-foreground">Icon</span>
+      <Button size="icon" leadingIcon={Sun} aria-label="Change theme" />
+      <Button variant="secondary" size="icon" leadingIcon={Sun} aria-label="Change theme" />
+
+      {/* Icon disabled */}
+      <span className="body-sm text-muted-foreground">Icon disabled</span>
+      <Button size="icon" leadingIcon={Sun} aria-label="Change theme" disabled />
+      <Button
+        variant="secondary"
+        size="icon"
+        leadingIcon={Sun}
+        aria-label="Change theme"
+        disabled
+      />
     </div>
   ),
 };

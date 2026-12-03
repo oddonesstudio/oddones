@@ -4,12 +4,24 @@ import type { ComponentProps, ReactNode } from "react";
 
 import { Button as ButtonPrimitive } from "#primitives/button";
 
-type BaseButtonProps = {
-  children: ReactNode;
+type BaseContentProps =
+  | {
+      size?: "default";
+      children: ReactNode;
+      leadingIcon?: LucideIcon;
+      trailingIcon?: LucideIcon;
+    }
+  | {
+      size: "icon";
+      children?: never;
+      leadingIcon: LucideIcon;
+      trailingIcon?: never;
+      "aria-label": string;
+    };
+
+type BaseButtonProps = BaseContentProps & {
   variant?: "primary" | "secondary";
   className?: string;
-  leadingIcon?: LucideIcon;
-  trailingIcon?: LucideIcon;
 };
 
 type ActionButtonProps = BaseButtonProps &
@@ -34,6 +46,7 @@ export function Button(props: ButtonProps) {
   const {
     children,
     variant,
+    size,
     className,
     leadingIcon: LeadingIcon,
     trailingIcon: TrailingIcon,
@@ -42,18 +55,20 @@ export function Button(props: ButtonProps) {
   const content = (
     <>
       {LeadingIcon && <LeadingIcon aria-hidden="true" />}
-      {children}
-      {TrailingIcon && <TrailingIcon aria-hidden="true" />}
+      {size !== "icon" && children}
+      {size !== "icon" && TrailingIcon && <TrailingIcon aria-hidden="true" />}
     </>
   );
 
   const primitiveProps = {
     variant,
     className,
+    size,
   };
 
   if (props.kind === "internal") {
-    const { kind, leadingIcon, trailingIcon, variant, className, children, ...linkProps } = props;
+    const { kind, leadingIcon, trailingIcon, variant, size, className, children, ...linkProps } =
+      props;
 
     return (
       <ButtonPrimitive {...primitiveProps} asChild>
@@ -63,7 +78,8 @@ export function Button(props: ButtonProps) {
   }
 
   if (props.kind === "anchor" || props.kind === "external") {
-    const { kind, leadingIcon, trailingIcon, variant, className, children, ...anchorProps } = props;
+    const { kind, leadingIcon, trailingIcon, variant, size, className, children, ...anchorProps } =
+      props;
 
     return (
       <ButtonPrimitive {...primitiveProps} asChild>
@@ -78,6 +94,7 @@ export function Button(props: ButtonProps) {
     leadingIcon,
     trailingIcon,
     variant: _variant,
+    size: _size,
     className: _className,
     children: _children,
     type = "button",

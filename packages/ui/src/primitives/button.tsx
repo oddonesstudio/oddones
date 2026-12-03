@@ -6,7 +6,7 @@ import type * as React from "react";
 const buttonVariants = cva(
   [
     "inline-flex shrink-0 items-center justify-center",
-    "h-10 gap-2 rounded-md px-4 py-2.5",
+    "rounded-md",
     "body-sm font-medium whitespace-nowrap",
     "transition-colors",
     "focus-visible:outline-2 focus-visible:outline-offset-2",
@@ -22,9 +22,14 @@ const buttonVariants = cva(
         primary: "bg-foreground text-background hover:bg-foreground/80",
         secondary: "border border-border bg-transparent text-foreground hover:bg-highlight",
       },
+      size: {
+        default: "h-10 gap-2 px-4 py-2.5",
+        icon: "size-10",
+      },
     },
     defaultVariants: {
       variant: "primary",
+      size: "default",
     },
   },
 );
@@ -32,6 +37,7 @@ const buttonVariants = cva(
 function Button({
   className,
   variant = "primary",
+  size = "default",
   asChild = false,
   ...props
 }: React.ComponentProps<"button"> &
@@ -44,7 +50,8 @@ function Button({
     <Comp
       data-slot="button"
       data-variant={variant}
-      className={cn(buttonVariants({ variant, className }))}
+      data-size={size}
+      className={cn(buttonVariants({ variant, size, className }))}
       {...props}
     />
   );
