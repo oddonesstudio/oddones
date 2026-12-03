@@ -25,13 +25,15 @@
     "tailwindcss": "^4.3.5",
     "typescript": "^7.0.2",
     "vite": "latest",
-    "vitest": "latest"
+    "vitest": "latest",
+    "next-themes": "^0.4.6"
   },
   "peerDependencies": {
     "next": "^16.4.6",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "tailwindcss": "^4.3.5"
+    "tailwindcss": "^4.3.5",
+    "next-themes": "^0.4.6"
   },
   "exports": {
     ".": "./src/index.ts",
@@ -44,7 +46,7 @@
     "build-storybook": "storybook build"
   },
   "imports": {
-    "#components/*": "./src/components/*",
+    "#components/*": "./src/components/*/index.ts",
     "#primitives/*": "./src/primitives/*.tsx",
     "#lib/*": "./src/lib/*.ts",
     "#hooks/*": "./src/hooks/*"
