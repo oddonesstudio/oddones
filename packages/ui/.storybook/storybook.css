@@ -5,18 +5,19 @@
 @source "../src";
 
 :root {
-  --background: #f5f2ea;
+  --background: #ffffff;
   --foreground: #000000;
 
-  --font-family-heading: Arial, sans-serif;
-  --font-family-body: Arial, sans-serif;
+  --font-family-heading: inherit;
+  --font-family-body: inherit;
 }
 
 .dark {
   --background: #000000;
-  --foreground: #f5f2ea;
+  --foreground: #ffffff;
 }
 
-body {
-  @apply bg-background text-foreground font-body;
+body,
+.docs-story {
+  @apply bg-background text-foreground;
 }

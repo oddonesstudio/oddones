@@ -5,16 +5,24 @@ import { definePreview } from "@storybook/nextjs-vite";
 
 import "./storybook.css";
 
+const themeDecorator = withThemeByClassName({
+  themes: {
+    light: "light",
+    dark: "dark",
+  },
+  defaultTheme: "light",
+});
+
 export default definePreview({
   addons: [addonA11y(), addonDocs(), addonThemes()],
   decorators: [
-    withThemeByClassName({
-      themes: {
-        light: "light",
-        dark: "dark",
-      },
-      defaultTheme: "light",
-    }),
+    (Story, context) => {
+      if (context.parameters.themeProvider === "custom") {
+        return <Story />;
+      }
+
+      return themeDecorator(Story, context);
+    },
   ],
   parameters: {
     controls: {

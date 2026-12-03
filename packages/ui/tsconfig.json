@@ -11,8 +11,14 @@
     "esModuleInterop": true,
     "skipLibCheck": true,
     "resolvePackageJsonImports": true,
-    "types": ["node"]
+    "types": ["node", "vite/client"]
   },
-  "include": ["src", ".storybook", "vitest.config.ts", "vitest.shims.d.ts"],
+  "include": [
+    "src",
+    ".storybook/**/*.ts",
+    ".storybook/**/*.tsx",
+    "vitest.config.ts",
+    "vitest.shims.d.ts"
+  ],
   "exclude": ["node_modules"]
 }
