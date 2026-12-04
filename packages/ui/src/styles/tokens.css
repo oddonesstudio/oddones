@@ -40,4 +40,5 @@
   --spacing-section: clamp(5rem, 3.3333rem + 7.4074vw, 10rem);
   --spacing-header: clamp(4rem, 3.6667rem + 1.4815vw, 5rem);
   --container-content: 75rem;
+  --container-page: calc(var(--container-content) + var(--spacing-gutter) * 2);
 }
