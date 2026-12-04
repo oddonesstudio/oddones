@@ -5,7 +5,7 @@ import type * as React from "react";
 
 const buttonVariants = cva(
   [
-    "inline-flex shrink-0 items-center justify-center",
+    "group/button inline-flex shrink-0 items-center justify-center",
     "rounded-md",
     "body-sm font-medium whitespace-nowrap",
     "transition-colors",

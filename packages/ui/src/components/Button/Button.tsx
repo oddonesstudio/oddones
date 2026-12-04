@@ -1,6 +1,5 @@
-import type { LucideIcon } from "lucide-react";
 import Link from "next/link";
-import type { ComponentProps, ReactNode } from "react";
+import type { ComponentProps, ComponentType, ReactNode } from "react";
 
 import { Button as ButtonPrimitive } from "#primitives/button";
 
@@ -8,13 +7,13 @@ type BaseContentProps =
   | {
       size?: "default";
       children: ReactNode;
-      leadingIcon?: LucideIcon;
-      trailingIcon?: LucideIcon;
+      leadingIcon?: ComponentType;
+      trailingIcon?: ComponentType;
     }
   | {
       size: "icon";
       children?: never;
-      leadingIcon: LucideIcon;
+      leadingIcon: ComponentType;
       trailingIcon?: never;
       "aria-label": string;
     };
