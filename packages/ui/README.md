@@ -22,12 +22,25 @@ The design system extends Tailwind CSS v4 with shared semantic colour tokens and
 
 | Stylesheet     | Purpose                               |
 | -------------- | ------------------------------------- |
+| index.css      | Shared stylesheet entry point         |
 | tokens.css     | Semantic colour and typography tokens |
 | typography.css | Composed typography utilites          |
+| motion.css     | Reusable transition utilities         |
 
 ### Theming
 
 Colour values and font families are defined by each consuming application. Components consume shared tokens rather than brand-specific values, allowing the same component implementation to support different visual identities and themes.
+
+| Token              | Value                          |
+| ------------------ | ------------------------------ |
+| background         | Application-defined background |
+| foreground         | Application-defined foreground |
+| muted-foreground   | Foreground at 70% opacity      |
+| border             | Foreground at 20% opacity      |
+| accent             | Foreground at 10% opacity      |
+| accent-foreground  | Foreground                     |
+| popover            | Background mixed with 5% white |
+| popover-foreground | Foreground                     |
 
 ### Typography
 
@@ -44,14 +57,43 @@ Typography utilites combine font family, size and line height into reusable styl
 
 Fluid typography scales between viewport widths of 360px and 1440px using CSS clamp().
 
+### Layout
+
+Shared layout tokens establish consistent page widths, gutters, section spacing and header heights across applications.
+
+| Token             | Mobile | Desktop |
+| ----------------- | ------ | ------- |
+| --spacing-gutter  | 24px   | 64px    |
+| --spacing-section | 80px   | 160px   |
+| --spacing-header  | 64px   | 80px    |
+
+The maximum content width is 1200px, with the maximum page width calculated to include horizontal gitters.
+
+| Token               | Value                                                      |
+| ------------------- | ---------------------------------------------------------- |
+| --container-content | 75rem                                                      |
+| --container-page    | calc(var(--container-content) + var(--spacing-gutter) * 2) |
+
+### Motion
+
+Shared motion tokens and utilities establish consistent interaction patterns across components.
+
+| Token           | Value                         |
+| --------------- | ----------------------------- |
+| --ease-smooth   | cubic-bezier(0.16, 1, 0.3, 1) |
+| --duration-zoom | 2400ms                        |
+
+The `transition-zoom` utility compines transition properties, duration and easing for smooth zoom interactions.
+
+Motion utilities can be combined with Tailwind's `motion-safe` variant to respect reduced motion preferences.
+
 ### Usage
 
 Import the shared stylesheets into the consuming application's global stylesheet.
 
 ```
 @import "tailwindcss";
-@import "@oddones/ui/tokens.css";
-@import "@oddones/ui/typography.css";
+@import "@oddones/ui/styles.css";
 ```
 
-Each application is responsible for defining its theme values and compiling Tailwind CSS.
+Each application is responsible for defining its theme values, compiling Tailwind CSS and including the shared UI package in Tailwind's source detection.

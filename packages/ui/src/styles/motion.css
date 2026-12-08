@@ -1,0 +1,5 @@
+@utility transition-zoom {
+  transition-property: transform, scale, translate;
+  transition-duration: var(--duration-zoom);
+  transition-timing-function: var(--ease-smooth);
+}

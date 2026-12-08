@@ -37,8 +37,7 @@
   },
   "exports": {
     ".": "./src/index.ts",
-    "./tokens.css": "./src/styles/tokens.css",
-    "./typography.css": "./src/styles/typography.css"
+    "./styles.css": "./src/styles/index.css"
   },
   "scripts": {
     "typecheck": "tsc --noEmit",
