@@ -32,5 +32,8 @@ export default definePreview({
       },
     },
     layout: "centered",
+    nextjs: {
+      appDirectory: true,
+    },
   },
 });

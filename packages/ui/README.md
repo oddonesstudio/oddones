@@ -97,3 +97,47 @@ Import the shared stylesheets into the consuming application's global stylesheet
 ```
 
 Each application is responsible for defining its theme values, compiling Tailwind CSS and including the shared UI package in Tailwind's source detection.
+
+## 🧩 Components
+
+The package exposes reusable components and layouts through a single public entry point.
+
+Components are built using shared design foundations and, where appropriate, internal shadcn/ui primitives backed by Radix UI.
+
+### Components
+
+| Component      | Purpose                                                         |
+| -------------- | --------------------------------------------------------------- |
+| Button         | Consistent styling for actions and navigation links             |
+| NavigationMenu | Responsive navigation with desktop dropdowns and a mobile sheet |
+| ThemeToggle    | Light, dark and system theme selection                          |
+
+### Layouts
+
+| Component | Purpose                                                    |
+| --------- | ---------------------------------------------------------- |
+| Container | Consistent content widths and horizontal gutters           |
+| Section   | Consistent vertical spacing and anchor offsets             |
+| Header    | Sticky header with optional navigation and theme switching |
+
+### Icons
+
+Animated directional arrow icons provide reusable hover interactions within Button components.
+
+### Navigation
+
+Navigation components consume a shared `NavigationItem` type, supporting standalone links and grouped links with optional descriptions.
+
+Consuming applications are responsible for defining navigation content and its data source.
+
+## 📖 Storybook
+
+Storybook provides an isolated environment for developing, documenting and reviewing shared components and layouts.
+
+Stories demonstrate component variants, responsive behaviour and theme compatibility using resuable fixtures where appropriate.
+
+Run Storybook from the UI workspace:
+
+`bun run storybook`
+
+Storybook consumes the same shared stylesheet entry point as applications, ensuring consistent design foundations across development environments.

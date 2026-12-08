@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { ThemeProvider } from "next-themes";
 
-import { ThemeToggle } from "#components/ThemeToggle";
+import { navItems } from "../../../.storybook/fixtures/navigation";
 import { Container } from "../Container";
 import { Header } from "./Header";
 
@@ -9,6 +9,18 @@ const meta = {
   title: "Layout/Header",
   component: Header,
   tags: ["autodocs"],
+  args: {
+    logo: <span>LOGO</span>,
+  },
+  render: (args) => (
+    <>
+      <Header {...args} />
+
+      <Container className="flex min-h-screen items-center justify-center">
+        <span className="body-sm text-muted-foreground">Scroll to see sticky header behaviour</span>
+      </Container>
+    </>
+  ),
   decorators: [
     (Story) => (
       <ThemeProvider
@@ -30,8 +42,7 @@ const meta = {
       description: {
         component:
           "A sticky header with consistent horizontal gutters, " +
-          "content width and alignment. Composable with branding, " +
-          "navigation and application-specific actions.",
+          "content width and alignment. Composable with branding and navigation.",
       },
       story: {
         height: "400px",
@@ -45,17 +56,17 @@ export default meta;
 
 type Story = StoryObj<typeof meta>;
 
-export const Default: Story = {
-  render: () => (
-    <>
-      <Header className="border-b border-border">
-        <span className="heading-lg">Logo</span>
-        <ThemeToggle />
-      </Header>
+export const Default: Story = {};
 
-      <Container className="flex min-h-screen items-center justify-center">
-        <span className="body-sm text-muted-foreground">Scroll to see sticky header behaviour</span>
-      </Container>
-    </>
-  ),
+export const WithThemeToggle: Story = {
+  args: {
+    hasThemeToggle: true,
+  },
+};
+
+export const WithNavItems: Story = {
+  args: {
+    navItems,
+    hasThemeToggle: true,
+  },
 };
