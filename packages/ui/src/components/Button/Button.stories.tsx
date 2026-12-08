@@ -113,8 +113,8 @@ export const Variants: Story = {
     <div className="grid grid-cols-[auto_auto_auto] items-center justify-items-start gap-x-8 gap-y-4">
       {/* Column headings */}
       <div />
-      <span className="body-sm font-medium">Primary</span>
-      <span className="body-sm font-medium">Secondary</span>
+      <span className="body-sm">Primary</span>
+      <span className="body-sm">Secondary</span>
 
       {/* Default */}
       <span className="body-sm text-muted-foreground">Default</span>

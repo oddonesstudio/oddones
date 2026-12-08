@@ -36,7 +36,7 @@ type AnimatedArrowIconProps = {
 function AnimatedArrowIcon({ direction }: AnimatedArrowIconProps) {
   const { icon: Icon, exit, enter } = arrows[direction];
 
-  const base = "col-start-1 row-start-1 motion-safe:transition-transform duration-slow ease-smooth";
+  const base = "col-start-1 row-start-1 motion-safe:transition-transform ease-in";
 
   return (
     <span className="inline-grid shrink-0 overflow-hidden" aria-hidden>

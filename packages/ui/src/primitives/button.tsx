@@ -7,7 +7,7 @@ const buttonVariants = cva(
   [
     "group/button inline-flex shrink-0 items-center justify-center",
     "rounded-md",
-    "body-sm font-medium whitespace-nowrap",
+    "body-sm whitespace-nowrap",
     "transition-colors",
     "focus-visible:outline-2 focus-visible:outline-offset-2",
     "focus-visible:outline-foreground",
@@ -21,7 +21,7 @@ const buttonVariants = cva(
       variant: {
         primary: "bg-foreground text-background hover:bg-foreground/80",
         secondary: [
-          "border border-border bg-transparent text-foreground",
+          "border bg-transparent text-foreground",
           "hover:bg-accent hover:text-accent-foreground",
         ],
       },
