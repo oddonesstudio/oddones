@@ -1,5 +1,12 @@
 import { cn } from "cn";
-import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp, ArrowUpRight } from "lucide-react";
+import {
+  ArrowDown,
+  ArrowLeft,
+  ArrowRight,
+  ArrowUp,
+  ArrowUpRight,
+  type LucideProps,
+} from "lucide-react";
 
 const arrows = {
   "up-right": {
@@ -29,20 +36,23 @@ const arrows = {
   },
 } as const;
 
-type AnimatedArrowIconProps = {
+type AnimatedArrowProps = Pick<LucideProps, "size" | "className">;
+
+type AnimatedArrowIconProps = AnimatedArrowProps & {
   direction: keyof typeof arrows;
 };
 
-function AnimatedArrowIcon({ direction }: AnimatedArrowIconProps) {
+function AnimatedArrowIcon({ className, direction, size }: AnimatedArrowIconProps) {
   const { icon: Icon, exit, enter } = arrows[direction];
 
   const base = "col-start-1 row-start-1 motion-safe:transition-transform ease-in";
 
   return (
-    <span className="inline-grid shrink-0 overflow-hidden" aria-hidden>
-      <Icon className={cn(base, exit)} />
+    <span className={cn("inline-grid shrink-0 overflow-hidden", className)} aria-hidden>
+      <Icon size={size} className={cn(base, exit)} />
 
       <Icon
+        size={size}
         className={cn(
           base,
           enter,
@@ -54,12 +64,22 @@ function AnimatedArrowIcon({ direction }: AnimatedArrowIconProps) {
   );
 }
 
-export const AnimatedArrowUpRight = () => <AnimatedArrowIcon direction="up-right" />;
+export const AnimatedArrowUpRight = (props: AnimatedArrowProps) => (
+  <AnimatedArrowIcon {...props} direction="up-right" />
+);
 
-export const AnimatedArrowDown = () => <AnimatedArrowIcon direction="down" />;
+export const AnimatedArrowDown = (props: AnimatedArrowProps) => (
+  <AnimatedArrowIcon {...props} direction="down" />
+);
 
-export const AnimatedArrowRight = () => <AnimatedArrowIcon direction="right" />;
+export const AnimatedArrowRight = (props: AnimatedArrowProps) => (
+  <AnimatedArrowIcon {...props} direction="right" />
+);
 
-export const AnimatedArrowUp = () => <AnimatedArrowIcon direction="up" />;
+export const AnimatedArrowUp = (props: AnimatedArrowProps) => (
+  <AnimatedArrowIcon {...props} direction="up" />
+);
 
-export const AnimatedArrowLeft = () => <AnimatedArrowIcon direction="left" />;
+export const AnimatedArrowLeft = (props: AnimatedArrowProps) => (
+  <AnimatedArrowIcon {...props} direction="left" />
+);

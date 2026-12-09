@@ -123,11 +123,11 @@ Components are built using shared design foundations and, where appropriate, int
 
 ### Icons
 
-Animated directional arrow icons provide reusable hover interactions within Button components and other interactive elements.
+Animated directional arrow icons provide reusable hover interactions within Button components and other interactive elements, respecting reduced motion preferences.
 
-Custom GitHub and LinkedIn icons complement Lucide icon library, providing consistent sizing and theme-aware colouring for brand-specific links.
+Custom GitHub and LinkedIn icons complement Lucide icon library, providing theme-aware brand icons.
 
-Icons support size and className props and inherit their colour from the surrounding content.
+Animated arrow and brand icons support `size` and `className` props for consistent sizing and styling alongside Lucide icons. For animated arrows, `className` is applied to the outer wrapper.
 
 ### Navigation
 
