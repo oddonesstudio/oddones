@@ -104,6 +104,32 @@ Run `bun run typegen` after updating schemas or GROQ queries.
 
 This extracts the Studio schema and generates TypeScript types in `lib/sanity/sanity.types.ts`, providing type safety between the content model and frontend application.
 
+### Content model
+
+The blog uses a structured editorial content model with fixed page layouts and reusable schema types.
+
+- **Home** - hero content, featured story selection and SEO.
+- **About** - hero content, portrait, biography and SEO.
+- **Site settings** - global metadata, footer tagline and social links.
+- **Story** - a shared document type for case studies, experiments and articles, with conditional project links.
+- **Topic** - reusable taxonomy for grouping and discovering related stories.
+
+Stories support Portable Text with headings, lists, annotations, images, code snippets and embedded Google Sheets.
+
+### Studio organisation
+
+A custom Structure configuration separates pages, editorial content and site settings.
+
+- Singleton documents use fixed document IDs and restricted document actions.
+- Stories are organised into filtered lists based on their kind.
+- Initial value templates provide dedicated creation options for each story kind.
+- Presentation resolvers map documents to their corresponding frontend routes.
+
+### Known limitations & future improvements
+
+- Filtered story lists currently display all story creation templates despite specifying a single template using `initialValueTemplates()`. Editors can still select the appropriate story tyoe when creating a document.
+- Investigate Sanity's native singleton API as a potential replacement for the custom singleton restrictions.
+
 ## 🚀 Getting started
 
 Install dependencies from the monorepo root:
