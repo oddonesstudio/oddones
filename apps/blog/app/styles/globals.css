@@ -17,6 +17,12 @@
   --foreground: #f5f2ea;
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
 body {
   @apply bg-background text-foreground font-body;
 }

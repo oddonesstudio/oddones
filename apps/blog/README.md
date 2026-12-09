@@ -14,9 +14,25 @@ The editorial home of Odd Ones Studio, bringing together articles, case studies 
 
 The blog consumes @oddones/ui, the shared UI workspace, directly from the source.
 
-Shared components, semantic design tokens and typography utilities are maintained centrally, while the blog defines it's own brand colours, fonts and theme configuration.
+Shared components, semantic design tokens and typography utilities are maintained centrally, while the blog defines its own brand colours, fonts and theme configuration.
 
-Tailwind CSS is processed using it's dedicated Turbopack integration.
+Tailwind CSS is processed using its dedicated Turbopack integration.
+
+## 🏛️ Architecture
+
+## Site layout
+
+The root layout provides a consistent Header, Footer and theme context across all routes.
+
+Application-specific layouts componse shared components from `@oddones/ui`, defining branding, navigation content and interaction behaviour independently of the shared UI package.
+
+The Header hides when scrolling down and reappears when scrolling up, keeping the reading experience focused whilst maintaining access to navigation.
+
+## Navigation
+
+Header and Footer navigation are defined centrally in `config/navigation.ts` using the shared `NavigationItem` type.
+
+Smooth scrolling is enabled for anchor navigation whilst respecting reduced motion preferences.
 
 ## 🚀 Getting started
 

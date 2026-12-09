@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 
-import { Header } from "./layouts/Header/Header";
-
+import { Footer, Header } from "./layouts";
 import { ThemeProvider } from "./providers/ThemeProvider";
-
 import { bristol, roboto } from "./styles/fonts";
+
 import "./styles/globals.css";
 
 export const metadata: Metadata = {
@@ -24,6 +23,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <ThemeProvider>
           <Header />
           {children}
+          <Footer />
         </ThemeProvider>
       </body>
     </html>

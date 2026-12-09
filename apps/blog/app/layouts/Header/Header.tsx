@@ -1,8 +1,10 @@
 "use client";
 
-import { Header as HeaderPrimitive, ThemeToggle } from "@oddones/ui";
+import { Header as SharedHeader } from "@oddones/ui";
 import { cn } from "cn";
+import Link from "next/link";
 import { useEffect, useState } from "react";
+import { headerNavItems } from "@/config/navigation";
 
 export function Header() {
   const [hidden, setHidden] = useState(false);
@@ -26,7 +28,10 @@ export function Header() {
   }, []);
 
   return (
-    <HeaderPrimitive
+    <SharedHeader
+      logo={<Link href="/">LOGO</Link>}
+      hasThemeToggle
+      navItems={headerNavItems}
       className={cn(
         "motion-safe:transition-transform motion-safe:duration-400",
         hidden
@@ -34,9 +39,6 @@ export function Header() {
           : "translate-y-0 motion-safe:ease-out",
         "focus-within:translate-y-0",
       )}
-    >
-      <span>LOGO</span>
-      <ThemeToggle />
-    </HeaderPrimitive>
+    />
   );
 }
