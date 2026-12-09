@@ -12,11 +12,11 @@ It is designed to be independently distributable in the future, allowing standal
 
 React, React DOM and Next.js are declared as both development and peer dependencies to support isolated component development whilst ensuring compatibility with consuming applications.
 
-This also prepares the package for future distrubution outside the monorepo.
+This also prepares the package for future distribution outside the monorepo.
 
 ## 🎨 Design foundations
 
-The design system extends Tailwind CSS v4 with shared semantic colour tokens and typography utilities, whilst retaining it's default spacing and border radius scales.
+The design system extends Tailwind CSS v4 with shared semantic colour tokens and typography utilities, whilst retaining its default spacing and border radius scales.
 
 ### Stylesheets
 
@@ -24,7 +24,7 @@ The design system extends Tailwind CSS v4 with shared semantic colour tokens and
 | ---------------- | ------------------------------------- |
 | `index.css`      | Shared stylesheet entry point         |
 | `tokens.css`     | Semantic colour and typography tokens |
-| `typography.css` | Composed typography utilites          |
+| `typography.css` | Composed typography utilities         |
 | `motion.css`     | Reusable transition utilities         |
 
 ### Theming
@@ -44,7 +44,7 @@ Colour values and font families are defined by each consuming application. Compo
 
 ### Typography
 
-Typography utilites combine font family, size and line height into reusable styles that correspond to the Figma design system.
+Typography utilities combine font family, size and line height into reusable styles that correspond to the Figma design system.
 
 | Utility      | Mobile | Desktop | Line height |
 | ------------ | ------ | ------- | ----------- |
@@ -67,7 +67,7 @@ Shared layout tokens establish consistent page widths, gutters, section spacing 
 | `--spacing-section` | 80px   | 160px   |
 | `--spacing-header`  | 64px   | 80px    |
 
-The maximum content width is 1200px, with the maximum page width calculated to include horizontal gitters.
+The maximum content width is 1200px, with the maximum page width calculated to include horizontal gutters.
 
 | Token                 | Value                                                      |
 | --------------------- | ---------------------------------------------------------- |
@@ -83,7 +83,7 @@ Shared motion tokens and utilities establish consistent interaction patterns acr
 | `--ease-smooth`   | cubic-bezier(0.16, 1, 0.3, 1) |
 | `--duration-zoom` | 2400ms                        |
 
-The `transition-zoom` utility compines transition properties, duration and easing for smooth zoom interactions.
+The `transition-zoom` utility combines transition properties, duration and easing for smooth zoom interactions.
 
 Motion utilities can be combined with Tailwind's `motion-safe` variant to respect reduced motion preferences.
 
@@ -123,7 +123,11 @@ Components are built using shared design foundations and, where appropriate, int
 
 ### Icons
 
-Animated directional arrow icons provide reusable hover interactions within Button components.
+Animated directional arrow icons provide reusable hover interactions within Button components and other interactive elements.
+
+Custom GitHub and LinkedIn icons complement Lucide icon library, providing consistent sizing and theme-aware colouring for brand-specific links.
+
+Icons support size and className props and inherit their colour from the surrounding content.
 
 ### Navigation
 
@@ -135,7 +139,7 @@ Consuming applications are responsible for defining navigation content and its d
 
 Storybook provides an isolated environment for developing, documenting and reviewing shared components and layouts.
 
-Stories demonstrate component variants, responsive behaviour and theme compatibility using resuable fixtures where appropriate.
+Stories demonstrate component variants, responsive behaviour and theme compatibility using reusable fixtures where appropriate.
 
 Run Storybook from the UI workspace:
 
