@@ -121,6 +121,18 @@ Components are built using shared design foundations and, where appropriate, int
 | `Header`    | Sticky header with optional navigation and theme switching                 |
 | `Footer`    | Responsive footer with optional branding, grouped navigation and copyright |
 
+### Primitives
+
+Selected shadcn/ui primitives are exposed directly for use within consuming applications, allowing application-specific components to be composed using shared design foundations.
+
+| Primitive    | Purpose                                   |
+| ------------ | ----------------------------------------- |
+| `Badge`      | Compact labels and metadata               |
+| `ScrollArea` | Scrollable content with custom scrollbars |
+| `ScrollBar`  | Vertical and horizontal scrollbar support |
+
+Primitives retain their underlying APIs and are styled using shared semantic tokens.
+
 ### Icons
 
 Animated directional arrow icons provide reusable hover interactions within Button components and other interactive elements, respecting reduced motion preferences.
