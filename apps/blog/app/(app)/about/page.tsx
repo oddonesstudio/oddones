@@ -9,7 +9,7 @@ import {
 import Image from "next/image";
 import Link from "next/link";
 
-import { Hero } from "../components";
+import { Hero } from "../../components";
 
 export default function AboutPage() {
   return (

@@ -2,7 +2,7 @@ import { AnimatedArrowDown, AnimatedArrowUpRight, Button, Container } from "@odd
 import { mockCaseStudy, mockStories } from "@/fixtures/stories";
 import { isStoryKind } from "@/lib/stories";
 
-import { FeaturedStoryCard, Hero, LatestStories } from "./components";
+import { FeaturedStoryCard, Hero, LatestStories } from "../components";
 
 type HomePageProps = {
   searchParams: Promise<{

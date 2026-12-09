@@ -74,6 +74,36 @@ Supported content includes:
 
 A table of contents is generated from second-level headings, providing anchor navigation and active section tracking on desktop.
 
+## 📝 Content management
+
+The blog uses Sanity as its content management system, with Sanity Studio embedded directly within the Next.js application at `/studio`.
+
+### Architecture
+
+- Studio schemas and customisations are maintained in `studio/`.
+- Studio and CLI configuration are maintained at the application root.
+- Sanity client utilities, GROQ queries and generated types are maintained in `lib/sanity/`.
+- Next.js route groups separate the application and Studio layouts, allowing each to maintain its own styling and providers.
+- The website and Studio share a single deployment.
+
+### Environment setup
+
+Copy `.env.example` to `.env.local` and configure the Sanity project ID, dataset, API version and read-only API token.
+
+Add the application origin to the project's CORS origins in Sanity Manage, with credentials enabled.
+
+### Visual editing
+
+The Presentation Tool integrates with Next.js Draft Mode and Sanity Live Content to support content previews, live updates and visual editing.
+
+The Studio is available at `http://localhost:3000/studio` when runing the application locally.
+
+### Type generation
+
+Run `bun run typegen` after updating schemas or GROQ queries.
+
+This extracts the Studio schema and generates TypeScript types in `lib/sanity/sanity.types.ts`, providing type safety between the content model and frontend application.
+
 ## 🚀 Getting started
 
 Install dependencies from the monorepo root:
@@ -86,14 +116,16 @@ Start the development server:
 
 Open [localhost:3000](http://localhost:3000).
 
-## 📋 Scripts
+## ⚙️ Scripts
 
-| Command           | Description                  |
-| ----------------- | ---------------------------- |
-| bun run dev       | Start the development server |
-| bun run build     | Create a production build    |
-| bun run start     | Start the production server  |
-| bun run typecheck | Check TypeScript types       |
+| Command                  | Description                                         |
+| ------------------------ | --------------------------------------------------- |
+| `bun run dev`            | Start the development server                        |
+| `bun run build`          | Create a production build                           |
+| `bun run start`          | Start the production server                         |
+| `bun run typecheck`      | Check TypeScript types                              |
+| `bun run schema:extract` | Extract Studio schema                               |
+| `bun run typegen`        | Extract Studio schema and generate TypeScript types |
 
 Run these commands from the blog workspace.
 
