@@ -1,3 +1,4 @@
+import { MotionConfig } from "motion/react";
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 
@@ -21,9 +22,11 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     >
       <body>
         <ThemeProvider>
-          <Header />
-          {children}
-          <Footer />
+          <MotionConfig reducedMotion="user">
+            <Header />
+            {children}
+            <Footer />
+          </MotionConfig>
         </ThemeProvider>
       </body>
     </html>

@@ -1,16 +1,52 @@
-import { Button } from "@oddones/ui";
+import { AnimatedArrowDown, AnimatedArrowUpRight, Button, Container } from "@oddones/ui";
+import { mockCaseStudy, mockStories } from "@/fixtures/stories";
+import { isStoryKind } from "@/lib/stories";
 
-export default function HomePage() {
+import { FeaturedStoryCard, Hero, LatestStories } from "./components";
+
+type HomePageProps = {
+  searchParams: Promise<{
+    kind?: string | string[];
+  }>;
+};
+
+export default async function HomePage({ searchParams }: HomePageProps) {
+  const { kind } = await searchParams;
+  const activeFilter = isStoryKind(kind) ? kind : "all";
+
+  const filteredStories =
+    activeFilter === "all"
+      ? mockStories
+      : mockStories.filter((story) => story.kind === activeFilter);
+
   return (
-    <main className="flex min-h-dvh flex-col items-center justify-center gap-6">
-      <h1 className="display">Odd Ones</h1>
+    <main>
+      <Hero
+        title="An Odd Blog"
+        description="Lorem ipsum dolor sit amet consectetur adipiscing elit. Incididunt distinctio eum dolore omnis deserunt fuga est tempore in."
+        actions={
+          <>
+            <Button kind="anchor" href="#explore" trailingIcon={AnimatedArrowDown}>
+              Explore
+            </Button>
 
-      <p className="body-lg">Stories, projects and experiments.</p>
+            <Button
+              variant="secondary"
+              kind="internal"
+              href="/about"
+              trailingIcon={AnimatedArrowUpRight}
+            >
+              Behind the blog
+            </Button>
+          </>
+        }
+      />
 
-      <div className="flex gap-4">
-        <Button>Primary</Button>
-        <Button variant="secondary">Secondary</Button>
-      </div>
+      <Container>
+        <FeaturedStoryCard story={mockCaseStudy} />
+      </Container>
+
+      <LatestStories stories={filteredStories} activeFilter={activeFilter} />
     </main>
   );
 }

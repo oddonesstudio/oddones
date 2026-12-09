@@ -1,0 +1,1 @@
+export { StoryBody } from "./StoryBody";
