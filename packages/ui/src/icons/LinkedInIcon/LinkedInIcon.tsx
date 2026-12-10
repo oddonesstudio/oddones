@@ -4,7 +4,7 @@ type LinkedInIconProps = ComponentProps<"svg"> & {
   size?: number | string;
 };
 
-export function LinkedInIcon({ size, ...props }: LinkedInIconProps) {
+export function LinkedInIcon({ size = 24, ...props }: LinkedInIconProps) {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
