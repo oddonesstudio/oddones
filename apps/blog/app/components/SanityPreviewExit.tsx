@@ -1,16 +1,24 @@
 "use client";
 
 import { Button } from "@oddones/ui";
+
 import { EyeOff } from "lucide-react";
 import { usePathname, useSearchParams } from "next/navigation";
-import { useIsPresentationTool } from "next-sanity/hooks";
+import { useEffect, useState } from "react";
 
 export function SanityPreviewExit() {
-  const isPresentationTool = useIsPresentationTool();
   const pathname = usePathname();
   const searchParams = useSearchParams();
 
-  if (isPresentationTool) return null;
+  const [isEmbedded, setIsEmbedded] = useState<boolean | null>(null);
+
+  // Hide the exit control inside embedded previews, but keep it
+  // visible when Presentation opens the preview in a separate tab.
+  useEffect(() => {
+    setIsEmbedded(window.self !== window.top);
+  }, []);
+
+  if (isEmbedded !== false) return null;
 
   const queryString = searchParams.toString();
   const currentPath = `${pathname}${queryString ? `?${queryString}` : ""}`;

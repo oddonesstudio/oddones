@@ -1,8 +1,35 @@
 import { AnimatedArrowDown, AnimatedArrowUpRight, Button, Container } from "@oddones/ui";
-import { mockCaseStudy, mockStories } from "@/fixtures/stories";
+import type { Metadata, ResolvingMetadata } from "next";
+import { notFound } from "next/navigation";
+import { stegaClean } from "next-sanity";
+
+import { createPageMetadata } from "@/lib/metadata";
+import { getHomePage, getStories } from "@/lib/sanity/data";
+import { getOgImageUrl } from "@/lib/sanity/image";
 import { isStoryKind } from "@/lib/stories";
 
 import { FeaturedStoryCard, Hero, LatestStories } from "../components";
+
+export async function generateMetadata(
+  _: HomePageProps,
+  parent: ResolvingMetadata,
+): Promise<Metadata> {
+  const [home, inherited] = await Promise.all([getHomePage(), parent]);
+
+  if (!home) return {};
+
+  const { seo } = stegaClean(home);
+
+  return createPageMetadata(
+    {
+      title: seo?.title ?? "Blog",
+      description: seo?.description,
+      image: seo?.image?.asset ? getOgImageUrl(seo.image) : undefined,
+      isRootPage: true,
+    },
+    inherited,
+  );
+}
 
 type HomePageProps = {
   searchParams: Promise<{
@@ -11,19 +38,25 @@ type HomePageProps = {
 };
 
 export default async function HomePage({ searchParams }: HomePageProps) {
-  const { kind } = await searchParams;
+  const [home, stories, { kind }] = await Promise.all([getHomePage(), getStories(), searchParams]);
+
+  if (!home) notFound();
+
   const activeFilter = isStoryKind(kind) ? kind : "all";
 
-  const filteredStories =
-    activeFilter === "all"
-      ? mockStories
-      : mockStories.filter((story) => story.kind === activeFilter);
+  const filteredStories = stories.filter((story) => {
+    if (activeFilter === "all") {
+      return !home.hideFeaturedFromLatest || story.slug !== home.featuredStory?.slug;
+    }
+
+    return stegaClean(story.kind) === activeFilter;
+  });
 
   return (
     <main>
       <Hero
-        title="An Odd Blog"
-        description="Lorem ipsum dolor sit amet consectetur adipiscing elit. Incididunt distinctio eum dolore omnis deserunt fuga est tempore in."
+        title={home.hero.title}
+        description={home.hero.description ?? undefined}
         actions={
           <>
             <Button kind="anchor" href="#explore" trailingIcon={AnimatedArrowDown}>
@@ -42,9 +75,11 @@ export default async function HomePage({ searchParams }: HomePageProps) {
         }
       />
 
-      <Container>
-        <FeaturedStoryCard story={mockCaseStudy} />
-      </Container>
+      {home.featuredStory && (
+        <Container>
+          <FeaturedStoryCard story={home.featuredStory} />
+        </Container>
+      )}
 
       <LatestStories stories={filteredStories} activeFilter={activeFilter} />
     </main>

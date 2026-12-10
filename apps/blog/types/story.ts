@@ -1,31 +1,13 @@
-import type { RichText } from "./richText";
+import type { StegaBranded } from "next-sanity";
 
-export type StoryKind = "article" | "caseStudy" | "experiment";
+import type { STORIES_QUERY_RESULT, STORY_QUERY_RESULT } from "@/lib/sanity/sanity.types";
 
-export type StoryTopic = {
-  title: string;
-  slug: string;
-};
+export type StorySummaryResult = STORIES_QUERY_RESULT[number];
 
-export type StoryImage = {
-  src: string;
-  alt: string;
-};
+export type StoryResult = NonNullable<STORY_QUERY_RESULT>;
 
-export type StoryAction = {
-  label: string;
-  href: string;
-};
+export type StorySummary = StegaBranded<StorySummaryResult>;
 
-export type Story = {
-  title: string;
-  slug: string;
-  kind: StoryKind;
-  description: string;
-  image: StoryImage;
-  publishedAt: string;
-  topics: StoryTopic[];
-  body: RichText;
-  primaryAction?: StoryAction;
-  secondaryAction?: StoryAction;
-};
+export type Story = StegaBranded<StoryResult>;
+
+export type StoryKind = StorySummaryResult["kind"];

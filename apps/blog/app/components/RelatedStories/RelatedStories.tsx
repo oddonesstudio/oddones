@@ -1,9 +1,9 @@
 import { Container, Section } from "@oddones/ui";
-import type { Story } from "@/types";
+import type { StorySummary } from "@/types";
 import { StoryGrid } from "../StoryGrid";
 
 type RelatedStoriesProps = {
-  stories: Story[];
+  stories: StorySummary[];
 };
 
 export const RelatedStories = ({ stories }: RelatedStoriesProps) => {

@@ -25,7 +25,6 @@ export const siteSettingsSchema = defineType({
       name: "tagline",
       title: "Footer tagline",
       type: "string",
-      validation: (Rule) => Rule.required(),
     }),
     defineField({
       name: "githubUrl",

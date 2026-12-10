@@ -1,8 +1,3 @@
-export type {
-  RichText,
-  RichTextCode,
-  RichTextImage,
-  RichTextSheetEmbed,
-} from "./richText";
+export type { RichText, RichTextImage } from "./richText";
 
-export type { Story, StoryKind } from "./story";
+export type { Story, StoryKind, StoryResult, StorySummary } from "./story";

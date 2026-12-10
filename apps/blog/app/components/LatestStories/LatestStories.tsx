@@ -1,11 +1,11 @@
 import { Container, Section } from "@oddones/ui";
 import type { StoryFilter } from "@/lib/stories";
-import type { Story } from "@/types";
+import type { StorySummary } from "@/types";
 import { StoryFilters } from "../StoryFilters";
 import { StoryGrid } from "../StoryGrid";
 
 type LatestStoriesProps = {
-  stories: Story[];
+  stories: StorySummary[];
   activeFilter: StoryFilter;
 };
 

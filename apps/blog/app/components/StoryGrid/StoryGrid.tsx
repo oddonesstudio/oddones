@@ -1,11 +1,11 @@
 "use client";
 
 import { AnimatePresence, motion } from "motion/react";
-import type { Story } from "@/types";
+import type { StorySummary } from "@/types";
 import { StoryCard } from "../StoryCard";
 
 type StoryGridProps = {
-  stories: Story[];
+  stories: StorySummary[];
 };
 
 export function StoryGrid({ stories }: StoryGridProps) {

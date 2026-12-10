@@ -16,7 +16,8 @@ export function SheetEmbed({ caption, title, url }: SheetEmbedProps) {
   if (
     embedUrl.protocol !== "https:" ||
     embedUrl.hostname !== "docs.google.com" ||
-    !embedUrl.pathname.startsWith("/spreadsheets/")
+    !embedUrl.pathname.startsWith("/spreadsheets/") ||
+    !embedUrl.pathname.endsWith("/pubhtml")
   ) {
     return null;
   }

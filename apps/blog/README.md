@@ -10,11 +10,13 @@ The editorial home of Odd Ones Studio, bringing together articles, case studies 
 - Tailwind CSS
 - Bun
 - Motion
+- Sanity
+- GROQ
 - Portable Text
 
 ## 🎨 Design foundations
 
-The blog consumes @oddones/ui, the shared UI workspace, directly from the source.
+The blog consumes `@oddones/ui`, the shared UI workspace, directly from the source.
 
 Shared components, semantic design tokens and typography utilities are maintained centrally, while the blog defines its own brand colours, fonts and theme configuration.
 
@@ -32,7 +34,7 @@ Reduced motion preferences are respected through Tailwind's `motion-safe` varian
 
 The root layout provides a consistent Header, Footer and theme context across all routes.
 
-Application-specific layouts componse shared components from `@oddones/ui`, defining branding, navigation content and interaction behaviour independently of the shared UI package.
+Application-specific layouts compose shared components from `@oddones/ui`, defining branding, navigation content and interaction behaviour independently of the shared UI package.
 
 The Header hides when scrolling down and reappears when scrolling up, keeping the reading experience focused whilst maintaining access to navigation.
 
@@ -46,17 +48,19 @@ Smooth scrolling is enabled for anchor navigation whilst respecting reduced moti
 
 The blog supports three story kinds: articles, case studies and experiments.
 
-Stories share a common content model, with topics for grouping related content and optional project links for accessing demos and supported resources.
+Editorial content is managed in Sanity and fetched using typed GROQ queries.
 
-Content is currently provided by typed development fixtures, keeping presentation components independent of the content source.
+Local fixtures are retained for future component development and testing, independently of the live content source.
 
 ### Story discovery
 
-The homepage combines a featured story with a filterable grid of the latest stories.
+The homepage combines an optional featured story with a filterable grid of the latest stories.
 
 Story filtering is URL-driven using the `kind` search parameter, supporting shareable URLs and browser navigation.
 
-Individual stories include topic-based recommendations and chronological navigation, with a fallback to exploring all stories.
+Editors can choose whether to exclude the featured story from the unfiltered story grid.
+
+Individual stories include topic-based recommendations and chronological navigation, with a fallback to exploring all stories when the oldest story is reached.
 
 ### Rich text
 
@@ -69,10 +73,20 @@ Supported content includes:
 - Ordered and unordered lists
 - Blockquotes
 - Images with optional captions
-- Code blocks with optional filesnames and language labels
+- Code blocks with optional filenames and language labels
 - Published Google Sheets embeds
 
 A table of contents is generated from second-level headings, providing anchor navigation and active section tracking on desktop.
+
+### Metadata
+
+Page metadata is generated dynamically from Sanity content using the Next.js Metadata API.
+
+Site settings provide global metadata defaults, while individual pages and stories support optional SEO overrides.
+
+Stories fall back to their editorial title, description and cover image when SEO overrides are not provided.
+
+A shared metadata helper maintains consistent title formatting, Open Graph and Twitter metadata across pages.
 
 ## 📝 Content management
 
@@ -86,6 +100,14 @@ The blog uses Sanity as its content management system, with Sanity Studio embedd
 - Next.js route groups separate the application and Studio layouts, allowing each to maintain its own styling and providers.
 - The website and Studio share a single deployment.
 
+### Data fetching
+
+GROQ queries are defined centrally in `lib/sanity/queries.ts`, with reusable projections maintaining consistency between story summaries and individual stories.
+
+Data fetching function are maintained in `lib/sanity/data.ts` and use Sanity Live Content to support published content and draft previews.
+
+React's `cache()` enables request-level reuse of fetched content across page rendering and metadata generation.
+
 ### Environment setup
 
 Copy `.env.example` to `.env.local` and configure the Sanity project ID, dataset, API version and read-only API token.
@@ -96,13 +118,21 @@ Add the application origin to the project's CORS origins in Sanity Manage, with 
 
 The Presentation Tool integrates with Next.js Draft Mode and Sanity Live Content to support content previews, live updates and visual editing.
 
-The Studio is available at `http://localhost:3000/studio` when runing the application locally.
+Stega encoding is preserved in editable content and removed where clean values are required, such as URLs, metadata, dates and content comparisons.
+
+A preview exit control allows editors to disable Draft Mode when viewing the website outside the embedded Presentation preview, preserving the current route and search parameters.
+
+The Studio is available at `http://localhost:3000/studio` when running the application locally.
 
 ### Type generation
 
 Run `bun run typegen` after updating schemas or GROQ queries.
 
 This extracts the Studio schema and generates TypeScript types in `lib/sanity/sanity.types.ts`, providing type safety between the content model and frontend application.
+
+Application-specific types are derived from generated query results and maintained in `types/`.
+
+Stega-branded types represent live Sanity content, while unbranded query result types are used for local fixtures and Portable Text rendering.
 
 ### Content model
 
@@ -127,7 +157,7 @@ A custom Structure configuration separates pages, editorial content and site set
 
 ### Known limitations & future improvements
 
-- Filtered story lists currently display all story creation templates despite specifying a single template using `initialValueTemplates()`. Editors can still select the appropriate story tyoe when creating a document.
+- Filtered story lists currently display all story creation templates despite specifying a single template using `initialValueTemplates()`. Editors can still select the appropriate story type when creating a document.
 - Investigate Sanity's native singleton API as a potential replacement for the custom singleton restrictions.
 
 ## 🚀 Getting started

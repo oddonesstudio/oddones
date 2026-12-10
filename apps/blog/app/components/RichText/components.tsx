@@ -1,13 +1,16 @@
 import { AnimatedArrowUpRight } from "@oddones/ui";
-import type { PortableTextComponents } from "@portabletext/react";
 import { ExternalLink } from "lucide-react";
 import Link from "next/link";
+import { type InferComponents, stegaClean } from "next-sanity";
+
 import { getHeadingId } from "@/lib/richText";
+import type { RichText } from "@/types";
+
 import { CodeBlock } from "./blocks/CodeBlock";
 import { ImageBlock } from "./blocks/ImageBlock";
 import { SheetEmbed } from "./blocks/SheetEmbed";
 
-export const components: PortableTextComponents = {
+export const components: InferComponents<RichText> = {
   block: {
     h2: ({ children, value }) => (
       <h2
@@ -32,8 +35,9 @@ export const components: PortableTextComponents = {
         {children}
       </code>
     ),
+    em: ({ children }) => <em>{children}</em>,
     link: ({ children, value }) => {
-      const href = value?.href;
+      const href = stegaClean(value?.href);
 
       if (typeof href !== "string") {
         return <>{children}</>;
@@ -79,20 +83,19 @@ export const components: PortableTextComponents = {
     ),
   },
   types: {
-    image: ({ value }) => (
-      <ImageBlock
-        src={value.src}
-        alt={value.alt}
-        width={value.width}
-        height={value.height}
-        caption={value.caption}
-      />
-    ),
-    code: ({ value }) => (
-      <CodeBlock code={value.code} language={value.language} filename={value.filename} />
-    ),
+    image: ({ value }) => <ImageBlock image={value} />,
+
+    code: ({ value }) =>
+      value.code ? (
+        <CodeBlock
+          code={stegaClean(value.code)}
+          language={stegaClean(value.language)}
+          filename={value.filename}
+        />
+      ) : null,
+
     sheetEmbed: ({ value }) => (
-      <SheetEmbed url={value.url} title={value.title} caption={value.caption} />
+      <SheetEmbed url={stegaClean(value.url)} title={value.title} caption={value.caption} />
     ),
   },
 };
