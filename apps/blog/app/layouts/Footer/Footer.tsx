@@ -1,5 +1,4 @@
 import { Footer as SharedFooter } from "@oddones/ui";
-import Link from "next/link";
 
 import { footerNavItems } from "@/config/navigation";
 import type { SITE_SETTINGS_QUERY_RESULT } from "@/lib/sanity/sanity.types";
@@ -9,7 +8,7 @@ type FooterProps = Pick<NonNullable<SITE_SETTINGS_QUERY_RESULT>, "title" | "tagl
 export function Footer({ title, tagline }: FooterProps) {
   return (
     <SharedFooter
-      logo={<Link href="/">LOGO</Link>}
+      logo={<span className="heading-lg">Odd Ones</span>}
       tagline={tagline ?? undefined}
       navItems={footerNavItems}
       copyright={`© ${new Date().getFullYear()} ${title}. All rights reserved.`}

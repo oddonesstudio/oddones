@@ -11,6 +11,8 @@ import {
 } from "lucide-react";
 import type { StructureResolver } from "sanity/structure";
 
+const apiVersion = process.env.NEXT_PUBLIC_SANITY_API_VERSION ?? "2026-10-21";
+
 export const structure: StructureResolver = (S) =>
   S.list()
     .title("Content")
@@ -50,6 +52,7 @@ export const structure: StructureResolver = (S) =>
                 .child(
                   S.documentTypeList("story")
                     .title("Case studies")
+                    .apiVersion(apiVersion)
                     .filter('_type == "story" && kind == "caseStudy"')
                     .initialValueTemplates([S.initialValueTemplateItem("story-caseStudy")])
                     .defaultOrdering([{ field: "publishedAt", direction: "desc" }]),
@@ -60,6 +63,7 @@ export const structure: StructureResolver = (S) =>
                 .child(
                   S.documentTypeList("story")
                     .title("Experiments")
+                    .apiVersion(apiVersion)
                     .filter('_type == "story" && kind == "experiment"')
                     .initialValueTemplates([S.initialValueTemplateItem("story-experiment")])
                     .defaultOrdering([{ field: "publishedAt", direction: "desc" }]),
@@ -70,6 +74,7 @@ export const structure: StructureResolver = (S) =>
                 .child(
                   S.documentTypeList("story")
                     .title("Articles")
+                    .apiVersion(apiVersion)
                     .filter('_type == "story" && kind == "article"')
                     .initialValueTemplates([S.initialValueTemplateItem("story-article")])
                     .defaultOrdering([{ field: "publishedAt", direction: "desc" }]),

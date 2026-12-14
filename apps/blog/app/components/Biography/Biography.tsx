@@ -27,7 +27,7 @@ export const Biography = ({ portrait, introduction, bio }: BiographyProps) => {
               alt=""
               fill
               sizes="(min-width: 640px) 384px, 100vw"
-              className="object-cover"
+              className="object-cover border"
             />
           </div>
           <div className="flex flex-col gap-6">

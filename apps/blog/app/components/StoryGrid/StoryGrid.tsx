@@ -1,5 +1,6 @@
 "use client";
 
+import { AnimatedArrowLeft, Button } from "@oddones/ui";
 import { AnimatePresence, motion } from "motion/react";
 import type { StorySummary } from "@/types";
 import { StoryCard } from "../StoryCard";
@@ -10,7 +11,15 @@ type StoryGridProps = {
 
 export function StoryGrid({ stories }: StoryGridProps) {
   if (!stories.length) {
-    return <p className="body-md py-8 text-muted-foreground">No stories to explore just yet!</p>;
+    return (
+      <div className="flex flex-col items-center gap-4 py-section justify-center text-center">
+        <h3 className="heading-lg">Nothing to see here!</h3>
+        <p className="body-sm">More stories coming soon. </p>
+        <Button kind="internal" href="/#latest-stories" leadingIcon={AnimatedArrowLeft}>
+          All stories
+        </Button>
+      </div>
+    );
   }
 
   return (

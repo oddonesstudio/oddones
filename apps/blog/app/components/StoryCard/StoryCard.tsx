@@ -38,7 +38,7 @@ export const StoryCard = ({ story }: StoryCardProps) => {
         <span className="body-sm tracking-wide uppercase text-muted-foreground">
           {storyKindLabels[kind]}
         </span>
-        <h3 className="body-md">{title}</h3>
+        <h3 className="body-md font-medium">{title}</h3>
         {topics && topics.length > 0 && (
           <div className="flex flex-wrap gap-x-4 gap-y-1">
             {topics.map((topic) => (

@@ -7,9 +7,9 @@ import type { StoryFilter } from "@/lib/stories";
 
 const filters = [
   { label: "All stories", value: "all" },
+  { label: "Articles", value: "article" },
   { label: "Case studies", value: "caseStudy" },
   { label: "Experiments", value: "experiment" },
-  { label: "Articles", value: "article" },
 ] as const satisfies readonly {
   label: string;
   value: StoryFilter;

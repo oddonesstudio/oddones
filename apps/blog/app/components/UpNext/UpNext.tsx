@@ -10,8 +10,8 @@ type UpNextProps = {
 };
 
 export function UpNext({ story }: UpNextProps) {
-  const href = story ? `/stories/${story.slug}` : "/#explore";
-  const title = story?.title ?? "Explore all stories";
+  const href = story ? `/stories/${story.slug}` : "/#latest-stories";
+  const title = story?.title ?? "Latest stories";
   const label = story ? "Up next" : "Keep exploring";
 
   const imageUrl = story
@@ -26,7 +26,7 @@ export function UpNext({ story }: UpNextProps) {
         href={href}
         className={cn(
           "group/button relative block overflow-hidden border-t py-section focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-foreground text-white",
-          !story && "bg-foreground text-background",
+          !story && "bg-black text-white",
         )}
       >
         {imageUrl && (

@@ -9,14 +9,14 @@ export const footerNavItems = [
   {
     label: "Explore",
     children: [
-      { label: "All stories", href: "/#explore" },
-      { label: "Case studies", href: "/?kind=caseStudy#explore" },
-      { label: "Experiments", href: "/?kind=experiment#explore" },
-      { label: "Articles", href: "/?kind=article#explore" },
+      { label: "All stories", href: "/#latest-stories" },
+      { label: "Articles", href: "/?kind=article#latest-stories" },
+      { label: "Case studies", href: "/?kind=caseStudy#latest-stories" },
+      { label: "Experiments", href: "/?kind=experiment#latest-stories" },
     ],
   },
   {
-    label: "Odd Ones",
+    label: "Odd Ones Studio",
     children: [{ label: "About", href: "/about" }],
   },
 ] satisfies NavigationItem[];

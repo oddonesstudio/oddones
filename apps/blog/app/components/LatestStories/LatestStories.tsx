@@ -11,7 +11,7 @@ type LatestStoriesProps = {
 
 export function LatestStories({ stories, activeFilter }: LatestStoriesProps) {
   return (
-    <Section id="explore">
+    <Section id="latest-stories">
       <Container className="flex flex-col gap-8">
         <div className="flex flex-col gap-4">
           <h2 className="heading-lg uppercase">Latest stories</h2>
