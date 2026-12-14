@@ -21,10 +21,7 @@ export function Header({
   ...props
 }: HeaderProps) {
   return (
-    <header
-      className={cn("sticky top-0 z-20 h-header border-b bg-background", className)}
-      {...props}
-    >
+    <header className={cn("sticky top-0 z-20 h-header bg-background", className)} {...props}>
       <Container className="flex h-full items-center justify-between gap-4">
         {logo}
 

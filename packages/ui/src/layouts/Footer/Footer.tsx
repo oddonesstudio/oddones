@@ -47,7 +47,7 @@ export function Footer({
                   <div key={item.label} className="flex flex-col gap-4">
                     {"children" in item ? (
                       <>
-                        <p className="body-md">{item.label}</p>
+                        <p className="body-md font-medium">{item.label}</p>
 
                         <ul className="flex flex-col gap-2">
                           {item.children.map((link) => (
