@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 
-import { Button } from "../../components/Button";
+import { CTAButton } from "#components";
+
 import {
   AnimatedArrowDown,
   AnimatedArrowLeft,
@@ -16,23 +17,18 @@ const meta = {
     controls: { disable: true },
     docs: {
       description: {
-        component: "A collection of animated Lucide arrows that respond to Button hover states.",
+        component: "A collection of animated Lucide arrows that respond to CTAButton hover states.",
       },
     },
   },
   decorators: [
     (Story, { parameters }) => {
-      if (parameters.iconOnly) {
-        return <Button size="icon" leadingIcon={Story} aria-label="Animated arrow" />;
-      }
-
       return (
-        <Button
+        <CTAButton
+          label="Hover me"
           leadingIcon={parameters.iconPosition === "leading" ? Story : undefined}
           trailingIcon={parameters.iconPosition !== "leading" ? Story : undefined}
-        >
-          Hover me
-        </Button>
+        />
       );
     },
   ],
@@ -41,13 +37,6 @@ const meta = {
 export default meta;
 
 type Story = StoryObj<typeof meta>;
-
-export const IconOnly: Story = {
-  render: () => <AnimatedArrowUpRight />,
-  parameters: {
-    iconOnly: true,
-  },
-};
 
 export const UpRight: Story = {
   render: () => <AnimatedArrowUpRight />,

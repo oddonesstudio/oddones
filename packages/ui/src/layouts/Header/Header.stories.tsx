@@ -1,7 +1,8 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { ThemeProvider } from "next-themes";
 
-import { navItems } from "../../../.storybook/fixtures/navigation";
+import { navItems } from "#fixtures/navigation";
+
 import { Container } from "../Container";
 import { Header } from "./Header";
 

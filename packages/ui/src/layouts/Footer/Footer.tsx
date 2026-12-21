@@ -2,7 +2,8 @@ import { cn } from "cn";
 import Link from "next/link";
 import type { ComponentProps, ReactNode } from "react";
 
-import type { NavigationItem } from "../../types";
+import type { NavigationItem } from "#types";
+
 import { Container } from "../Container";
 
 export type FooterProps = Omit<ComponentProps<"footer">, "children"> & {

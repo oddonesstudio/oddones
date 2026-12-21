@@ -1,17 +1,31 @@
+/* Colour overrides */
+:root,
+.dark {
+  --primary: var(--foreground);
+  --primary-foreground: var(--background);
+
+  --secondary: var(--accent);
+  --secondary-foreground: var(--foreground);
+
+  --card: var(--background);
+  --card-foreground: var(--foreground);
+
+  --muted: color-mix(in srgb, var(--foreground) 5%, transparent);
+  --muted-foreground: color-mix(in srgb, var(--foreground) 70%, transparent);
+
+  --border: color-mix(in srgb, var(--foreground) 20%, transparent);
+
+  --accent: color-mix(in srgb, var(--foreground) 10%, transparent);
+  --accent-foreground: var(--foreground);
+
+  --popover: color-mix(in srgb, var(--background) 95%, #ffffff);
+  --popover-foreground: var(--foreground);
+
+  --input: var(--border);
+  --ring: var(--foreground);
+}
+
 @theme inline {
-  /* Colours */
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-
-  --color-muted-foreground: color-mix(in srgb, var(--foreground) 70%, transparent);
-  --color-border: color-mix(in srgb, var(--foreground) 20%, transparent);
-
-  --color-accent: color-mix(in srgb, var(--foreground) 10%, transparent);
-  --color-accent-foreground: var(--foreground);
-
-  --color-popover: color-mix(in srgb, var(--background) 95%, #ffffff);
-  --color-popover-foreground: var(--foreground);
-
   /* Font families */
   --font-heading: var(--font-family-heading, inherit);
   --font-body: var(--font-family-body, inherit);
@@ -42,16 +56,7 @@
   --container-content: 75rem;
   --container-page: calc(var(--container-content) + var(--spacing-gutter) * 2);
 
+  /* Motion */
   --ease-smooth: cubic-bezier(0.16, 1, 0.3, 1);
   --duration-zoom: 2400ms;
-}
-
-@layer base {
-  *,
-  ::before,
-  ::after,
-  ::backdrop,
-  ::file-selector-button {
-    @apply border-border;
-  }
 }

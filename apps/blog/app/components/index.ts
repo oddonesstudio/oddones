@@ -1,5 +1,4 @@
 export * from "./FeaturedStoryCard";
-export * from "./Hero";
 export * from "./LatestStories";
 export * from "./RelatedStories";
 export * from "./StoryBody";

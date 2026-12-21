@@ -1,7 +1,8 @@
-import { AnimatedArrowUpRight, Button, Container, LinkedInIcon, Section } from "@oddones/ui";
+import { AnimatedArrowUpRight, Container, CTAButton, Section } from "@oddones/ui";
 
 import Image from "next/image";
 import type { StegaBranded } from "next-sanity";
+import { getIcon } from "@/app/icons";
 import { urlFor } from "@/lib/sanity/image";
 import type { ABOUT_PAGE_QUERY_RESULT } from "@/lib/sanity/sanity.types";
 
@@ -18,7 +19,7 @@ export const Biography = ({ portrait, introduction, bio }: BiographyProps) => {
     : "/images/og_image.jpg";
 
   return (
-    <Section className="pt-0">
+    <Section>
       <Container>
         <div className="mx-auto flex max-w-prose flex-col items-center gap-10 lg:gap-12 text-center">
           <div className="relative aspect-3/4 w-full max-w-sm overflow-hidden">
@@ -35,20 +36,19 @@ export const Biography = ({ portrait, introduction, bio }: BiographyProps) => {
             <div className="body-md whitespace-pre-line text-muted-foreground">{bio}</div>
           </div>
           <div className="flex flex-wrap justify-center gap-4">
-            <Button kind="internal" href="/" trailingIcon={AnimatedArrowUpRight}>
-              Explore the blog
-            </Button>
-            <Button
+            <CTAButton
+              label="Explore the blog"
+              kind="internal"
+              href="/"
+              trailingIcon={AnimatedArrowUpRight}
+            />
+            <CTAButton
+              label="Connect on LinkedIn"
               variant="secondary"
               kind="external"
               href="https://www.linkedin.com/in/sophwillis/"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="LinkedIn profile"
-              leadingIcon={LinkedInIcon}
-            >
-              Connect on LinkedIn
-            </Button>
+              leadingIcon={getIcon("linkedin")}
+            />
           </div>
         </div>
       </Container>

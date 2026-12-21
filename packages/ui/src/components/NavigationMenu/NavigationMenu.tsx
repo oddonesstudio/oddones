@@ -4,13 +4,14 @@ import { cn } from "cn";
 import { Menu, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Button } from "#components/Button";
+
 import {
   Accordion,
   AccordionContent,
   AccordionItem,
   AccordionTrigger,
 } from "#primitives/accordion";
+import { Button } from "#primitives/button";
 import {
   NavigationMenuContent,
   NavigationMenuItem,
@@ -21,8 +22,7 @@ import {
   navigationMenuTriggerStyle,
 } from "#primitives/navigation-menu";
 import { Sheet, SheetClose, SheetContent, SheetTitle, SheetTrigger } from "#primitives/sheet";
-
-import type { NavigationItem } from "../../types";
+import type { NavigationItem } from "#types";
 
 export type NavigationMenuProps = {
   items: NavigationItem[];
@@ -88,7 +88,9 @@ function MobileNavigation({ items }: Pick<NavigationMenuProps, "items">) {
   return (
     <Sheet>
       <SheetTrigger asChild>
-        <Button variant="secondary" size="icon" leadingIcon={Menu} aria-label="Open navigation" />
+        <Button variant="outline" size="icon" aria-label="Open navigation">
+          <Menu />
+        </Button>
       </SheetTrigger>
 
       <SheetContent
@@ -99,7 +101,9 @@ function MobileNavigation({ items }: Pick<NavigationMenuProps, "items">) {
         <SheetTitle className="sr-only">Navigation</SheetTitle>
         <div className="flex h-header items-center justify-end px-gutter">
           <SheetClose asChild>
-            <Button variant="secondary" size="icon" leadingIcon={X} aria-label="Close navigation" />
+            <Button variant="outline" size="icon" aria-label="Close navigation">
+              <X />
+            </Button>
           </SheetClose>
         </div>
         <nav aria-label="Main navigation" className="min-h-0 flex-1 overflow-y-auto px-gutter">

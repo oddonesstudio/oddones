@@ -1,12 +1,11 @@
-import { Badge, Button, Container } from "@oddones/ui";
+import { Badge, Container, CTAButton } from "@oddones/ui";
 
-import { ExternalLink } from "lucide-react";
+import { ExternalLinkIcon } from "lucide-react";
 import * as motion from "motion/react-client";
 import Image from "next/image";
 import { stegaClean } from "next-sanity";
 
 import { formatDate } from "@/lib/formatDate";
-import { getBrandIcon } from "@/lib/getBrandIcon";
 import { urlFor } from "@/lib/sanity/image";
 import { storyKindLabels } from "@/lib/stories";
 import type { Story } from "@/types";
@@ -30,8 +29,6 @@ export const StoryHero = ({ story }: StoryHeroProps) => {
 
   const secondaryHref =
     kind !== "article" && secondaryAction ? stegaClean(secondaryAction.href) : undefined;
-
-  const SecondaryIcon = secondaryHref ? getBrandIcon(secondaryHref) : undefined;
 
   return (
     <Container className="flex flex-col gap-10 lg:gap-16">
@@ -69,21 +66,22 @@ export const StoryHero = ({ story }: StoryHeroProps) => {
       {(primaryHref || secondaryHref) && (
         <div className="flex flex-wrap justify-center gap-4">
           {primaryAction && primaryHref && (
-            <Button kind="external" href={primaryHref} trailingIcon={ExternalLink}>
-              {primaryAction.label}
-            </Button>
+            <CTAButton
+              label={primaryAction.label}
+              kind="external"
+              href={primaryHref}
+              trailingIcon={ExternalLinkIcon}
+            />
           )}
 
           {secondaryAction && secondaryHref && (
-            <Button
+            <CTAButton
+              label={secondaryAction.label}
               kind="external"
               variant="secondary"
               href={secondaryHref}
-              leadingIcon={SecondaryIcon}
-              trailingIcon={SecondaryIcon ? undefined : ExternalLink}
-            >
-              {secondaryAction.label}
-            </Button>
+              trailingIcon={ExternalLinkIcon}
+            />
           )}
         </div>
       )}

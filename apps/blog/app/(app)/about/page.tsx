@@ -1,4 +1,4 @@
-import { GitHubIcon, LinkedInIcon } from "@oddones/ui";
+import { Hero } from "@oddones/ui";
 
 import type { Metadata, ResolvingMetadata } from "next";
 import Link from "next/link";
@@ -6,11 +6,10 @@ import { notFound } from "next/navigation";
 import { stegaClean } from "next-sanity";
 
 import { Biography } from "@/app/components/Biography";
+import { Icon } from "@/app/icons";
 import { createPageMetadata } from "@/lib/metadata";
 import { getAboutPage, getSiteSettings } from "@/lib/sanity/data";
 import { getOgImageUrl } from "@/lib/sanity/image";
-
-import { Hero } from "../../components";
 
 export async function generateMetadata(_: unknown, parent: ResolvingMetadata): Promise<Metadata> {
   const [about, inherited] = await Promise.all([getAboutPage(), parent]);
@@ -52,7 +51,7 @@ export default async function AboutPage() {
                   rel="noopener noreferrer"
                   aria-label="Odd Ones Studio on GitHub"
                 >
-                  <GitHubIcon />
+                  <Icon name="github" />
                 </Link>
               )}
 
@@ -63,12 +62,13 @@ export default async function AboutPage() {
                   rel="noopener noreferrer"
                   aria-label="LinkedIn profile"
                 >
-                  <LinkedInIcon />
+                  <Icon name="linkedin" />
                 </Link>
               )}
             </div>
           )
         }
+        className="pb-0"
       />
       <Biography
         portrait={about.portrait}

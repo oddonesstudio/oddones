@@ -1,4 +1,11 @@
-import { AnimatedArrowDown, AnimatedArrowUpRight, Button, Container } from "@oddones/ui";
+import {
+  AnimatedArrowDown,
+  AnimatedArrowUpRight,
+  Container,
+  CTAButton,
+  Hero,
+  Section,
+} from "@oddones/ui";
 import type { Metadata, ResolvingMetadata } from "next";
 import { notFound } from "next/navigation";
 import { stegaClean } from "next-sanity";
@@ -6,7 +13,7 @@ import { createPageMetadata } from "@/lib/metadata";
 import { getHomePage, getStories } from "@/lib/sanity/data";
 import { getOgImageUrl } from "@/lib/sanity/image";
 import { isStoryKind } from "@/lib/stories";
-import { FeaturedStoryCard, Hero, LatestStories } from "../components";
+import { FeaturedStoryCard, LatestStories } from "../components";
 
 export async function generateMetadata(
   _: HomePageProps,
@@ -57,26 +64,30 @@ export default async function HomePage({ searchParams }: HomePageProps) {
         description={home.hero.description ?? undefined}
         actions={
           <>
-            <Button kind="anchor" href="#latest-stories" trailingIcon={AnimatedArrowDown}>
-              Latest stories
-            </Button>
-
-            <Button
+            <CTAButton
+              label="Latest stories"
+              kind="anchor"
+              href="#latest-stories"
+              trailingIcon={AnimatedArrowDown}
+            />
+            <CTAButton
+              label="Behind the blog"
               variant="secondary"
               kind="internal"
               href="/about"
               trailingIcon={AnimatedArrowUpRight}
-            >
-              Behind the blog
-            </Button>
+            />
           </>
         }
+        className="pb-0"
       />
 
       {home.featuredStory && (
-        <Container>
-          <FeaturedStoryCard story={home.featuredStory} />
-        </Container>
+        <Section className="pb-0">
+          <Container>
+            <FeaturedStoryCard story={home.featuredStory} />
+          </Container>
+        </Section>
       )}
 
       <LatestStories stories={filteredStories} activeFilter={activeFilter} />

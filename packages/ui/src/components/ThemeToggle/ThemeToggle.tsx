@@ -4,7 +4,7 @@ import { Moon, Sun } from "lucide-react";
 import { useTheme } from "next-themes";
 import { useEffect, useState } from "react";
 
-import { Button } from "#components/Button";
+import { Button } from "#primitives/button";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -33,7 +33,9 @@ export function ThemeToggle() {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button variant="secondary" size="icon" leadingIcon={ThemeIcon} aria-label="Change theme" />
+        <Button variant="outline" size="icon" aria-label="Change theme">
+          <ThemeIcon />
+        </Button>
       </DropdownMenuTrigger>
 
       <DropdownMenuContent align="end" aria-label="Theme">

@@ -43,7 +43,6 @@ export function Header() {
           ? "motion-safe:-translate-y-full motion-safe:ease-in"
           : "translate-y-0 motion-safe:ease-out",
         "focus-within:translate-y-0",
-        !isAtTop && "shadow-[0_1px_0_0_var(--color-border)]",
       )}
     />
   );

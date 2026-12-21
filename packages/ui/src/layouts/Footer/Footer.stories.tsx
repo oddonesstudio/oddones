@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 
-import { navItems } from "../../../.storybook/fixtures/navigation";
+import { navItems } from "#fixtures/navigation";
+
 import { Footer } from "./Footer";
 
 const meta = {

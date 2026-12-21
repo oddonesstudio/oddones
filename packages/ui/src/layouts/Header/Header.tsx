@@ -1,10 +1,9 @@
 import { cn } from "cn";
 import type { ComponentProps, ReactNode } from "react";
 
-import { NavigationMenu } from "#components/NavigationMenu";
-import { ThemeToggle } from "#components/ThemeToggle";
+import { NavigationMenu, ThemeToggle } from "#components";
+import type { NavigationItem } from "#types";
 
-import type { NavigationItem } from "../../types";
 import { Container } from "../Container";
 
 export type HeaderProps = Omit<ComponentProps<"header">, "children"> & {
