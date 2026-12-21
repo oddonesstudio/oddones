@@ -1,0 +1,45 @@
+@import "tailwindcss";
+@import "@oddones/ui/styles.css";
+
+@source "../../../../packages/ui/src";
+
+:root {
+  color-scheme: light;
+
+  --background: #f8f5f1;
+  --foreground: #002147;
+
+  --divider-size: clamp(1.5rem, 1.167rem + 1.481vw, 2.5rem);
+  --footer-logo-height: clamp(5rem, 2.5rem + 11.111vw, 12.5rem);
+}
+
+.dark {
+  color-scheme: dark;
+
+  --background: #002147;
+  --foreground: #f8f5f1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  @apply bg-background text-foreground font-body;
+}
+
+@theme {
+  --animate-footer-logo-ticker: footer-logo-ticker 60s linear infinite;
+}
+
+@keyframes footer-logo-ticker {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
