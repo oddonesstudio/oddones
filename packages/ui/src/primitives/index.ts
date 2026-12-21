@@ -13,6 +13,8 @@ export { Confetti } from "./confetti";
 export {
   Dialog,
   DialogClose,
+  DialogContent,
+  DialogContentPrimitive,
   DialogFooter,
   DialogHeader,
   DialogOverlay,

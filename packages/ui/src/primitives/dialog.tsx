@@ -73,6 +73,8 @@ function DialogContent({
   );
 }
 
+const DialogContentPrimitive = DialogPrimitive.Content;
+
 function DialogHeader({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
@@ -134,6 +136,7 @@ export {
   Dialog,
   DialogClose,
   DialogContent,
+  DialogContentPrimitive,
   DialogDescription,
   DialogFooter,
   DialogHeader,
