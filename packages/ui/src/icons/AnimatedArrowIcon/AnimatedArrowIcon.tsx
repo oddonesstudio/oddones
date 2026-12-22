@@ -1,4 +1,3 @@
-import { cn } from "cn";
 import {
   ArrowDown,
   ArrowLeft,
@@ -7,6 +6,7 @@ import {
   ArrowUpRight,
   type LucideProps,
 } from "lucide-react";
+import { cn } from "tailwind-variants";
 
 const arrows = {
   "up-right": {

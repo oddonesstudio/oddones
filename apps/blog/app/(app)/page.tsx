@@ -60,8 +60,8 @@ export default async function HomePage({ searchParams }: HomePageProps) {
   return (
     <main>
       <Hero
-        title={home.hero.title}
-        description={home.hero.description ?? undefined}
+        heading={home.hero.title}
+        supportingText={home.hero.description ?? undefined}
         actions={
           <>
             <CTAButton

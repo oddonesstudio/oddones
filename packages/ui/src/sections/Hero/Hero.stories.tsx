@@ -13,8 +13,8 @@ const meta = {
   },
   tags: ["autodocs"],
   args: {
-    title: "A little introduction",
-    description:
+    heading: "A little introduction",
+    supportingText:
       "An introductory section for content-driven pages, with space for a short description and optional calls to action.",
   },
   argTypes: {
@@ -38,7 +38,7 @@ export const WithEyebrow: Story = {
 
 export const WithActions: Story = {
   args: {
-    eyebrow: "An independent studio",
+    ...WithEyebrow.args,
     actions: (
       <>
         <CTAButton
@@ -55,6 +55,17 @@ export const WithActions: Story = {
           trailingIcon={AnimatedArrowUpRight}
         />
       </>
+    ),
+  },
+};
+
+export const WithFeaturedContent: Story = {
+  args: {
+    ...WithActions.args,
+    featuredContent: (
+      <div className="bg-accent aspect-video flex items-center justify-center border border-dashed">
+        <span className="body-sm text-muted-foreground">Featured content</span>
+      </div>
     ),
   },
 };

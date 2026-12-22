@@ -1,6 +1,6 @@
-import { cn } from "cn";
 import Link from "next/link";
 import type { ComponentProps, ReactNode } from "react";
+import { cn } from "tailwind-variants";
 
 import type { NavigationItem } from "#types";
 

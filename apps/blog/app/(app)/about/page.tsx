@@ -39,8 +39,8 @@ export default async function AboutPage() {
   return (
     <main>
       <Hero
-        title={about.hero.title}
-        description={about.hero.description}
+        heading={about.hero.title}
+        supportingText={about.hero.description}
         actions={
           (githubUrl || linkedinUrl) && (
             <div className="flex gap-4">

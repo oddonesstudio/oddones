@@ -5,7 +5,7 @@ import { navItems } from "#fixtures/navigation";
 import { Footer } from "./Footer";
 
 const meta = {
-  title: "Layout/Footer",
+  title: "Layouts/Footer",
   component: Footer,
   tags: ["autodocs"],
   args: {

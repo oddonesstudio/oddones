@@ -10,8 +10,8 @@ export default async function HomePage() {
       <Hero
         id="about"
         eyebrow={"Landing page & Booking Demo"}
-        title={"The Pizza Blues"}
-        description={
+        heading={"The Pizza Blues"}
+        supportingText={
           "A content-driven landing page with booking enquiry form to sheet integration built for a real business."
         }
         actions={

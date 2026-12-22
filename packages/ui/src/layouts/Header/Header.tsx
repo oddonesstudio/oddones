@@ -1,5 +1,5 @@
-import { cn } from "cn";
 import type { ComponentProps, ReactNode } from "react";
+import { cn } from "tailwind-variants";
 
 import { NavigationMenu, ThemeToggle } from "#components";
 import type { NavigationItem } from "#types";

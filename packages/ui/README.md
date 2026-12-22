@@ -8,6 +8,8 @@ The UI package is developed within the Odd Ones monorepo to centralise component
 
 It is designed to be independently distributable in the future, allowing standalone starter templates and client projects to consume the same design system without introducing package publishing and release management overhead during early development.
 
+Shared components and layouts are designed to support composition without coupling presentation to application-specific content. For example, `Section` provides consistent spacing and an optional header slot, whilst `SectionHeader` provides a reusable introductory content pattern. `Hero` composes these together with an optional featured content slot.
+
 ### Module resolution
 
 Internal dependencies are resolved using package-scoped import aliases defined in `package.json`. Category-level aliases provide access to shared barrel exports, whilst relative imports are used within the same category to avoid circular dependencies.
@@ -24,7 +26,7 @@ This also prepares the package for future distribution outside the monorepo.
 
 The design system extends Tailwind CSS v4 and the default shadcn/ui theme with shared semantic colour relationships, typography, layout and motion tokens.
 
-These foundations establish a consistent visual language across applications whilst allowing each project to maintain it's own brand identity.
+These foundations establish a consistent visual language across applications whilst allowing each project to maintain its own brand identity.
 
 ### Stylesheets
 
@@ -51,7 +53,7 @@ Consuming applications can establish their own visual identities by overriding t
 | `secondary`            | Accent                                |
 | `secondary-foreground` | Foreground                            |
 | `card`                 | Background                            |
-| `card-foreground`      | Background                            |
+| `card-foreground`      | Foreground                            |
 | `muted`                | Foreground at 5% opacity              |
 | `muted-foreground`     | Foreground at 70% opacity             |
 | `border`               | Foreground at 20% opacity             |
@@ -64,7 +66,7 @@ Consuming applications can establish their own visual identities by overriding t
 
 Other semantic colours and the border radius scale retain their default shadcn/ui values unless explicitly overridden.
 
-Font families are supplied by consuming applications through --font-family-heading and --font-family-body.
+Font families are supplied by consuming applications through `--font-family-heading` and `--font-family-body`.
 
 Application-specific component styling can be composed through class overrides or local component wrappers, whilst retaining shared behaviour and accessibility patterns.
 
@@ -81,7 +83,7 @@ Typography utilities combine font family, size and line height into reusable sty
 | `body-md`    | 16px   | 16px    | 150%        |
 | `body-sm`    | 14px   | 14px    | 150%        |
 
-Fluid typography scales between viewport widths of 360px and 1440px using CSS clamp().
+Fluid typography scales between viewport widths of 360px and 1440px using CSS `clamp()`.
 
 ### Layout
 
@@ -148,20 +150,21 @@ Consuming applications can extend shared components through local wrappers to in
 
 ### Layouts
 
-| Component   | Purpose                                                                    |
-| ----------- | -------------------------------------------------------------------------- |
-| `Container` | Consistent content widths and horizontal gutters                           |
-| `Section`   | Consistent vertical spacing and anchor offsets                             |
-| `Header`    | Sticky header with optional navigation and theme switching                 |
-| `Footer`    | Responsive footer with optional branding, grouped navigation and copyright |
+| Component       | Purpose                                                                    |
+| --------------- | -------------------------------------------------------------------------- |
+| `Container`     | Consistent content widths and horizontal gutters                           |
+| `Section`       | Consistent vertical spacing and anchor offsets                             |
+| `SectionHeader` | Introductory typography, alignment and optional actions                    |
+| `Header`        | Sticky header with optional navigation and theme switching                 |
+| `Footer`        | Responsive footer with optional branding, grouped navigation and copyright |
 
 ### Sections
 
 Sections provide reusable compositions for building content-driven pages independently of their underlying content source.
 
-| Component | Purpose                                                 |
-| --------- | ------------------------------------------------------- |
-| `Hero`    | Introductory page content with optional calls to action |
+| Component | Purpose                                                              |
+| --------- | -------------------------------------------------------------------- |
+| `Hero`    | Centred page introduction with optional actions and featured content |
 
 Consuming applications are responsible for supplying content and composing sections into pages. Sections with application-specific visual treatments or behaviour are implemented within the consuming application.
 

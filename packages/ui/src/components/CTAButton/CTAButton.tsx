@@ -1,7 +1,7 @@
 import { cva } from "class-variance-authority";
-import { cn } from "cn";
 import Link from "next/link";
 import type { ComponentProps, ComponentType } from "react";
+import { cn } from "tailwind-variants";
 
 import { Button as ButtonPrimitive } from "#primitives/button";
 

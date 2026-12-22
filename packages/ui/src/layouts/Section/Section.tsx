@@ -1,9 +1,19 @@
-import { cn } from "cn";
-import type { ComponentProps } from "react";
+import type { ComponentProps, ReactNode } from "react";
+import { cn } from "tailwind-variants";
 
-export function Section({ children, className, ...props }: ComponentProps<"section">) {
+import { Container } from "../Container";
+
+type SectionProps = ComponentProps<"section"> & {
+  header?: ReactNode;
+};
+
+export function Section({ children, className, header, ...props }: SectionProps) {
   return (
-    <section className={cn("w-full scroll-mt-header py-section", className)} {...props}>
+    <section
+      className={cn("flex w-full scroll-mt-header flex-col gap-10 py-section lg:gap-20", className)}
+      {...props}
+    >
+      {header && <Container>{header}</Container>}
       {children}
     </section>
   );

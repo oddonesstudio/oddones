@@ -7,7 +7,7 @@ import { Container } from "../Container";
 import { Header } from "./Header";
 
 const meta = {
-  title: "Layout/Header",
+  title: "Layouts/Header",
   component: Header,
   tags: ["autodocs"],
   args: {
