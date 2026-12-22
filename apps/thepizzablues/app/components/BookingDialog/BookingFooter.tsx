@@ -1,6 +1,6 @@
 import { Button } from "@oddones/ui";
-import { cn } from "cn";
 import type { ComponentProps } from "react";
+import { cn } from "tailwind-variants";
 
 export interface BookingFooterProps {
   primaryAction?: ComponentProps<typeof Button>;

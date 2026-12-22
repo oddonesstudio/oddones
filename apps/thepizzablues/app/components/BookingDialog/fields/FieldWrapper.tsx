@@ -1,6 +1,6 @@
 import { Label } from "@oddones/ui";
-import { cn } from "cn";
 import type { ReactNode } from "react";
+import { cn } from "tailwind-variants";
 
 export interface FieldHintProps {
   children: ReactNode;

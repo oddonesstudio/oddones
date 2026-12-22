@@ -1,76 +1,63 @@
 import { Hero } from "@oddones/ui";
-import { ExternalLink } from "lucide-react";
 
-import { BookingCTAButton, CTAButton } from "@/app/components";
-import { Divider, MenuCarousel, TextImage } from "@/app/sections";
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { stegaClean } from "next-sanity";
+
+import { MediaCarousel, PageSections, SectionActions } from "@/app/components";
+import { getHomePage, getMenuCarouselItems } from "@/lib/sanity/data";
+import { getOgImageUrl } from "@/lib/sanity/image";
+
+export async function generateMetadata(): Promise<Metadata> {
+  const home = await getHomePage();
+  const seo = home?.seo;
+
+  const title = stegaClean(seo?.title) || "The Pizza Blues";
+  const description =
+    stegaClean(seo?.description) ||
+    "A content-driven landing page and interactive booking enquiry demo.";
+
+  const image = seo?.image?.asset?._ref ? getOgImageUrl(seo.image) : undefined;
+
+  return {
+    title,
+    description,
+    openGraph: {
+      title,
+      description,
+      type: "website",
+      images: image ? [image] : undefined,
+    },
+  };
+}
 
 export default async function HomePage() {
+  const home = await getHomePage();
+
+  if (!home?.hero) return notFound();
+
+  const menuCarouselItems = home.hero.featureMenu ? await getMenuCarouselItems() : [];
+
   return (
-    <main>
+    <main className="overflow-x-hidden">
       <Hero
-        id="about"
-        eyebrow={"Landing page & Booking Demo"}
-        heading={"The Pizza Blues"}
-        supportingText={
-          "A content-driven landing page with booking enquiry form to sheet integration built for a real business."
-        }
+        id={stegaClean(home.hero.navigation?.anchor?.current)}
+        eyebrow={home.hero.eyebrow || home.hero.navigation?.label}
+        heading={home.hero.title}
+        supportingText={home.hero.description}
         actions={
-          <>
-            <BookingCTAButton label="Booking demo" />
-            <CTAButton
-              label="Case study"
-              variant="secondary"
-              kind="external"
-              trailingIcon={ExternalLink}
-              href="https://oddones.com"
+          home.hero.primaryAction || home.hero.secondaryAction ? (
+            <SectionActions
+              primaryAction={home.hero.primaryAction}
+              secondaryAction={home.hero.secondaryAction}
             />
-          </>
+          ) : undefined
+        }
+        featuredContent={
+          menuCarouselItems.length > 0 ? <MediaCarousel items={menuCarouselItems} /> : undefined
         }
       />
-      <MenuCarousel id="menu" />
-      <TextImage
-        id="content-management"
-        label="Content management"
-        title={"Fresh ingredients, fresh content"}
-        imageSrc={"/images/og_image.jpg"}
-        imageAlt={""}
-        text={
-          "A custom built-in Studio lets you to quickly update the menu, swap out images and rearrange sections to keep things looking their best, without needing to touch the code."
-        }
-        actions={
-          <CTAButton
-            label="Learn more"
-            variant="secondary"
-            kind="external"
-            trailingIcon={ExternalLink}
-            href="https://google.com"
-          />
-        }
-      />
-      <Divider />
-      <TextImage
-        id="booking-enquiries"
-        label="Booking enquiries"
-        title={"Less admin, more pizza"}
-        imageSrc={"/images/og_image.jpg"}
-        imageAlt={""}
-        imageAlignment="right"
-        text={
-          "A form and a spreadsheet are all you need to make managing new business enquiries simpler. No complicated software, just a straightforward way to collect and keep track of incoming enquiries."
-        }
-        actions={
-          <>
-            <BookingCTAButton label="Try the demo" />
-            <CTAButton
-              label="View Google Sheet"
-              variant="secondary"
-              kind="external"
-              trailingIcon={ExternalLink}
-              href="/"
-            />
-          </>
-        }
-      />
+      <PageSections sections={home.sections} />
     </main>
   );
 }

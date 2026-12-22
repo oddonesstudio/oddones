@@ -1,10 +1,12 @@
 import { MotionConfig } from "motion/react";
+import { draftMode } from "next/headers";
+import { VisualEditing } from "next-sanity/visual-editing";
+import { Suspense } from "react";
 
-import { BookingDialog } from "@/app/components/BookingDialog";
-import { Footer, Header } from "@/app/layouts";
+import { BookingDialog, Footer, Header, SanityPreviewExit } from "@/app/components";
 import { roboto, staatliches } from "@/app/styles/fonts";
-
-import { footerNavItems } from "@/fixtures/navigation";
+import { getNavigationLinks } from "@/lib/sanity/data";
+import { SanityLive } from "@/lib/sanity/live";
 
 import "@/app/styles/globals.css";
 
@@ -13,6 +15,9 @@ export default async function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const { isEnabled: isDraftMode } = await draftMode();
+  const navigationLinks = await getNavigationLinks();
+
   return (
     <html
       lang="en-GB"
@@ -24,9 +29,16 @@ export default async function RootLayout({
         <MotionConfig reducedMotion="user">
           <Header />
           {children}
-          <Footer navItems={footerNavItems} />
+          <Footer navItems={navigationLinks} />
           <BookingDialog />
+          {isDraftMode && (
+            <Suspense fallback={null}>
+              <SanityPreviewExit />
+            </Suspense>
+          )}
         </MotionConfig>
+        <SanityLive />
+        {isDraftMode && <VisualEditing />}
       </body>
     </html>
   );

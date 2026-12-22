@@ -4,8 +4,8 @@ import { Button, Confetti } from "@oddones/ui";
 import { Check, Copy, ExternalLinkIcon } from "lucide-react";
 import { useState } from "react";
 
-import { CTAButton } from "@/app/components";
-import { Icon } from "@/app/icons";
+import { CTAButton } from "../actions";
+import { Icon } from "../icons";
 
 type BookingSuccessProps = {
   enquiryId: string;

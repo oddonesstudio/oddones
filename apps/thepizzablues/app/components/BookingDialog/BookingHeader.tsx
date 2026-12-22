@@ -1,4 +1,4 @@
-import { cn } from "cn";
+import { cn } from "tailwind-variants";
 import { BookingStepper } from "./BookingStepper";
 
 export interface BookingHeaderProps {

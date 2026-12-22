@@ -3,7 +3,7 @@
 import { Label, RadioGroupItem } from "@oddones/ui";
 import { type ComponentProps, useId } from "react";
 
-import { Icon } from "@/app/icons";
+import { Icon } from "../../icons";
 
 type SingleSelectCardBaseProps = {
   name: string;
