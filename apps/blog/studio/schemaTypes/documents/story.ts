@@ -51,7 +51,7 @@ export const storySchema = defineType({
       type: "image",
       options: { hotspot: true },
       fields: [altField],
-      validation: (Rule) => Rule.required(),
+      validation: (Rule) => Rule.required().assetRequired(),
     }),
     defineField({
       name: "publishedAt",

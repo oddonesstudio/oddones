@@ -1,27 +1,27 @@
 import { MotionConfig } from "motion/react";
 import type { Metadata } from "next";
 import { draftMode } from "next/headers";
+import { stegaClean } from "next-sanity";
 import { VisualEditing } from "next-sanity/visual-editing";
 import { type ReactNode, Suspense } from "react";
+
+import { Footer, Header, SanityPreviewExit } from "@/app/components";
+import { ThemeProvider } from "@/app/providers";
+import { bristol, roboto } from "@/app/styles/fonts";
 
 import { getSiteSettings } from "@/lib/sanity/data";
 import { getOgImageUrl } from "@/lib/sanity/image";
 import { SanityLive } from "@/lib/sanity/live";
 
-import { SanityPreviewExit } from "../components/SanityPreviewExit";
-import { Footer, Header } from "../layouts";
-import { ThemeProvider } from "../providers/ThemeProvider";
-import { bristol, roboto } from "../styles/fonts";
-
 import "../styles/globals.css";
 
 export async function generateMetadata(): Promise<Metadata> {
-  const siteSettings = await getSiteSettings();
+  const siteSettings = stegaClean(await getSiteSettings());
 
   const title = siteSettings?.title ?? "Odd Ones Studio";
   const description = siteSettings?.description ?? undefined;
 
-  const image = siteSettings?.image?.asset ? getOgImageUrl(siteSettings.image) : undefined;
+  const image = siteSettings?.image?.asset?._ref ? getOgImageUrl(siteSettings.image) : undefined;
 
   return {
     metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"),

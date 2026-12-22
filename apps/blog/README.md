@@ -82,7 +82,7 @@ A table of contents is generated from second-level headings, providing anchor na
 
 Page metadata is generated dynamically from Sanity content using the Next.js Metadata API.
 
-Site settings provide global metadata defaults, while individual pages and stories support optional SEO overrides.
+Site settings provide global metadata defaults, including a default social sharing image, while individual pages and stories support optional SEO overrides.
 
 Stories fall back to their editorial title, description and cover image when SEO overrides are not provided.
 
@@ -104,13 +104,22 @@ The blog uses Sanity as its content management system, with Sanity Studio embedd
 
 GROQ queries are defined centrally in `lib/sanity/queries.ts`, with reusable projections maintaining consistency between story summaries and individual stories.
 
-Data fetching function are maintained in `lib/sanity/data.ts` and use Sanity Live Content to support published content and draft previews.
+Server-only data fetching functions are maintained in `lib/sanity/data.ts` and use Sanity Live Content to support published content and draft previews.
 
 React's `cache()` enables request-level reuse of fetched content across page rendering and metadata generation.
 
 ### Environment setup
 
-Copy `.env.example` to `.env.local` and configure the Sanity project ID, dataset, API version and read-only API token.
+Copy `.env.example` to `.env.local` and configure the following variables:
+
+| Variable                         | Description                                                  |
+| -------------------------------- | ------------------------------------------------------------ |
+| `NEXT_PUBLIC_SITE_URL`           | Application origin used for metadata                         |
+| `NEXT_PUBLIC_SANITY_PROJECT_ID`  | Sanity project ID                                            |
+| `NEXT_PUBLIC_SANITY_DATASET`     | Sanity dataset, defaults to `production`                     |
+| `NEXT_PUBLIC_SANITY_API_VERSION` | Sanity API version                                           |
+| `SANITY_API_READ_TOKEN`          | Read-only token used for live content and draft previews     |
+| `ALLOWED_DEV_ORIGINS`            | Optional comma-separated hostnames for local device testing. |
 
 Add the application origin to the project's CORS origins in Sanity Manage, with credentials enabled.
 
@@ -133,6 +142,8 @@ This extracts the Studio schema and generates TypeScript types in `lib/sanity/sa
 Application-specific types are derived from generated query results and maintained in `types/`.
 
 Stega-branded types represent live Sanity content, while unbranded query result types are used for local fixtures and Portable Text rendering.
+
+The generated TypeScript types are committed to version control, while the intermediate `studio/schema.json` file is ignored and regenerated as part of the TypeGen workflow.
 
 ### Content model
 
@@ -158,7 +169,6 @@ A custom Structure configuration separates pages, editorial content and site set
 ### Known limitations & future improvements
 
 - Filtered story lists currently display all story creation templates despite specifying a single template using `initialValueTemplates()`. Editors can still select the appropriate story type when creating a document.
-- Investigate Sanity's native singleton API as a potential replacement for the custom singleton restrictions.
 
 ## 🚀 Getting started
 

@@ -9,11 +9,12 @@ import {
 import type { Metadata, ResolvingMetadata } from "next";
 import { notFound } from "next/navigation";
 import { stegaClean } from "next-sanity";
+
+import { FeaturedStoryCard, LatestStories } from "@/app/components";
 import { createPageMetadata } from "@/lib/metadata";
 import { getHomePage, getStories } from "@/lib/sanity/data";
 import { getOgImageUrl } from "@/lib/sanity/image";
 import { isStoryKind } from "@/lib/stories";
-import { FeaturedStoryCard, LatestStories } from "../components";
 
 export async function generateMetadata(
   _: HomePageProps,
@@ -45,7 +46,7 @@ type HomePageProps = {
 export default async function HomePage({ searchParams }: HomePageProps) {
   const [home, stories, { kind }] = await Promise.all([getHomePage(), getStories(), searchParams]);
 
-  if (!home) notFound();
+  if (!home?.hero) notFound();
 
   const activeFilter = isStoryKind(kind) ? kind : "all";
 

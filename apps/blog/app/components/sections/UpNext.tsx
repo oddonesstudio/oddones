@@ -1,7 +1,10 @@
 import { AnimatedArrowUpRight, Container, Section } from "@oddones/ui";
+
 import { cn } from "cn";
 import Image from "next/image";
 import Link from "next/link";
+import { stegaClean } from "next-sanity";
+
 import { urlFor } from "@/lib/sanity/image";
 import type { StorySummary } from "@/types";
 
@@ -10,12 +13,12 @@ type UpNextProps = {
 };
 
 export function UpNext({ story }: UpNextProps) {
-  const href = story ? `/stories/${story.slug}` : "/#latest-stories";
+  const href = story ? `/stories/${stegaClean(story.slug)}` : "/#latest-stories";
   const title = story?.title ?? "Latest stories";
   const label = story ? "Up next" : "Keep exploring";
 
   const imageUrl = story
-    ? story.image.asset
+    ? story.image?.asset?._ref
       ? urlFor(story.image).width(1600).height(900).url()
       : "/images/og_image.jpg"
     : undefined;

@@ -3,7 +3,8 @@
 import { AnimatedArrowLeft, CTAButton } from "@oddones/ui";
 import { AnimatePresence, motion } from "motion/react";
 import type { StorySummary } from "@/types";
-import { StoryCard } from "../StoryCard";
+
+import { StoryCard } from "./StoryCard";
 
 type StoryGridProps = {
   stories: StorySummary[];

@@ -2,9 +2,11 @@ import { AnimatedArrowUpRight, Container, CTAButton, Section } from "@oddones/ui
 
 import Image from "next/image";
 import type { StegaBranded } from "next-sanity";
-import { getIcon } from "@/app/icons";
+
 import { urlFor } from "@/lib/sanity/image";
 import type { ABOUT_PAGE_QUERY_RESULT } from "@/lib/sanity/sanity.types";
+
+import { getIcon } from "../icons";
 
 type BiographyProps = Pick<
   StegaBranded<NonNullable<ABOUT_PAGE_QUERY_RESULT>>,

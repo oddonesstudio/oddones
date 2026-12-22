@@ -3,16 +3,16 @@ import { getHeadings } from "@/lib/richText";
 import type { Story } from "@/types";
 
 import { RichText } from "../RichText";
-import { TableOfContents } from "../TableOfContents";
+import { TableOfContents } from "./TableOfContents";
 
 type StoryBodyProps = {
   body: Story["body"];
 };
 
 export function StoryBody({ body }: StoryBodyProps) {
-  const headings = getHeadings(body);
+  if (!body?.length) return null;
 
-  if (!body.length) return null;
+  const headings = getHeadings(body);
 
   if (!headings.length) {
     return (

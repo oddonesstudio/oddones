@@ -185,7 +185,7 @@ export type Story = {
   kind: "article" | "caseStudy" | "experiment";
   description: string;
   image: {
-    asset?: SanityImageAssetReference;
+    asset: SanityImageAssetReference;
     media?: unknown;
     hotspot?: SanityImageHotspot;
     crop?: SanityImageCrop;
@@ -212,7 +212,7 @@ export type About = {
   _rev: string;
   hero: Hero;
   portrait: {
-    asset?: SanityImageAssetReference;
+    asset: SanityImageAssetReference;
     media?: unknown;
     hotspot?: SanityImageHotspot;
     crop?: SanityImageCrop;
@@ -426,7 +426,7 @@ export type HOME_PAGE_QUERY_RESULT = {
     kind: "article" | "caseStudy" | "experiment";
     description: string;
     image: {
-      asset?: SanityImageAssetReference;
+      asset: SanityImageAssetReference;
       media?: unknown;
       hotspot?: SanityImageHotspot;
       crop?: SanityImageCrop;
@@ -452,7 +452,7 @@ export type STORIES_QUERY_RESULT = Array<{
   kind: "article" | "caseStudy" | "experiment";
   description: string;
   image: {
-    asset?: SanityImageAssetReference;
+    asset: SanityImageAssetReference;
     media?: unknown;
     hotspot?: SanityImageHotspot;
     crop?: SanityImageCrop;
@@ -472,7 +472,7 @@ export type STORIES_QUERY_RESULT = Array<{
 export type ABOUT_PAGE_QUERY_RESULT = {
   hero: Hero;
   portrait: {
-    asset?: SanityImageAssetReference;
+    asset: SanityImageAssetReference;
     media?: unknown;
     hotspot?: SanityImageHotspot;
     crop?: SanityImageCrop;
@@ -493,7 +493,7 @@ export type STORY_QUERY_RESULT = {
   kind: "article" | "caseStudy" | "experiment";
   description: string;
   image: {
-    asset?: SanityImageAssetReference;
+    asset: SanityImageAssetReference;
     media?: unknown;
     hotspot?: SanityImageHotspot;
     crop?: SanityImageCrop;

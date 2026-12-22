@@ -20,13 +20,13 @@ export async function generateMetadata(
 
   const { seo, title, description, image, publishedAt } = stegaClean(story);
 
-  const metaImage = seo?.image?.asset ? seo.image : image;
+  const metaImage = seo?.image?.asset?._ref ? seo.image : image;
 
   return createPageMetadata(
     {
       title: seo?.title ?? title,
       description: seo?.description ?? description,
-      image: metaImage.asset ? getOgImageUrl(metaImage) : undefined,
+      image: metaImage?.asset?._ref ? getOgImageUrl(metaImage) : undefined,
       publishedAt,
     },
     inherited,

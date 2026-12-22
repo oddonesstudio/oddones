@@ -9,7 +9,7 @@ type ImageBlockProps = {
 };
 
 export function ImageBlock({ image }: ImageBlockProps) {
-  if (!image.asset) return null;
+  if (!image.asset?._ref) return null;
 
   const dimensions = getImageDimensions(image.asset._ref);
 

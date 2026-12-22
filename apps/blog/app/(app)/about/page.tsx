@@ -5,8 +5,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { stegaClean } from "next-sanity";
 
-import { Biography } from "@/app/components/Biography";
-import { Icon } from "@/app/icons";
+import { Biography, Icon } from "@/app/components";
+
 import { createPageMetadata } from "@/lib/metadata";
 import { getAboutPage, getSiteSettings } from "@/lib/sanity/data";
 import { getOgImageUrl } from "@/lib/sanity/image";
@@ -14,7 +14,7 @@ import { getOgImageUrl } from "@/lib/sanity/image";
 export async function generateMetadata(_: unknown, parent: ResolvingMetadata): Promise<Metadata> {
   const [about, inherited] = await Promise.all([getAboutPage(), parent]);
 
-  if (!about) return {};
+  if (!about?.hero) return {};
 
   const { seo, hero } = stegaClean(about);
 
@@ -31,7 +31,7 @@ export async function generateMetadata(_: unknown, parent: ResolvingMetadata): P
 export default async function AboutPage() {
   const [about, siteSettings] = await Promise.all([getAboutPage(), getSiteSettings()]);
 
-  if (!about) notFound();
+  if (!about?.hero) notFound();
 
   const githubUrl = siteSettings?.githubUrl ? stegaClean(siteSettings.githubUrl) : undefined;
 

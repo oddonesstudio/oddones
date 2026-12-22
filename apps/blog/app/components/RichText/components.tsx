@@ -6,9 +6,7 @@ import { type InferComponents, stegaClean } from "next-sanity";
 import { getHeadingId } from "@/lib/richText";
 import type { RichText } from "@/types";
 
-import { CodeBlock } from "./blocks/CodeBlock";
-import { ImageBlock } from "./blocks/ImageBlock";
-import { SheetEmbed } from "./blocks/SheetEmbed";
+import { CodeBlock, ImageBlock, SheetEmbed } from "./blocks";
 
 export const components: InferComponents<RichText> = {
   block: {
