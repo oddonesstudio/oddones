@@ -12,6 +12,7 @@
   },
   "dependencies": {
     "@oddones/ui": "workspace:*",
+    "@sanity/client": "^8.18.0",
     "@sanity/image-url": "^2.1.1",
     "@sanity/vision": "^6.24.0",
     "lucide-react": "^1.87.0",
