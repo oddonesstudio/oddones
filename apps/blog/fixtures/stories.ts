@@ -9,6 +9,10 @@ export const mockCaseStudy: StoryResult = {
   description: "Description goes here.",
   image: {
     _type: "image",
+    asset: {
+      _type: "reference",
+      _ref: "image-48011fdf861ddacb0f76d264c48fb4121f1f83ed-1200x630-jpg",
+    },
     alt: "Placeholder image",
   },
   publishedAt: "2026-12-08T00:00:00Z",
